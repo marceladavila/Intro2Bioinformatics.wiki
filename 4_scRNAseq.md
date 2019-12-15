@@ -81,20 +81,15 @@ Now let's visualize these metrics, using different types of plots:
 
 ```r
 # Histograms
-par(mfrow=c(2,2))
-hist(neuron[["nCount_RNA"]][,1], breaks=50, col="skyblue" , main="", xlab="nCount_RNA")
-hist(neuron[["nFeature_RNA"]][,1], breaks=50,col="skyblue", main="Gene content", xlab="nFeature_RNA")
-hist(neuron[["percent.mt"]][,1], breaks=50,col="skyblue", main="Mitochondrial content", xlab="percent.mt")
-par(mfrow=c(1,1))
-```
+par(mfrow = c(2,2))
+hist(neuron[["nCount_RNA"]][,1], breaks = 50, col = "skyblue", main = "" , xlab = "nCount_RNA")
+hist(neuron[["nFeature_RNA"]][,1], breaks = 50, col = "skyblue", main = "Gene content", xlab = "nFeature_RNA")
+hist(neuron[["percent.mt"]][,1], breaks = 50, col = "skyblue", main = "Mitochondrial content", xlab = "percent.mt")
+par(mfrow = c(1,1))
 
-```r
 # Violin plot
 VlnPlot(neuron, features = c("nCount_RNA", "nFeature_RNA", "percent.mt"), ncol = 3)
-```
 
-
-```r
 # Scatter plots
 percent.mt <- FeatureScatter(neuron, feature1 = "nCount_RNA", feature2 = "percent.mt")
 nFeature_RNA <- FeatureScatter(neuron, feature1 = "nCount_RNA", feature2 = "nFeature_RNA")
@@ -157,12 +152,12 @@ neuron <- RunPCA(neuron)
 #str(neuron)
 
 # ploting different PCs: top 3 and bottom 3
-p1<-DimPlot(neuron, dims=c(1,2),reduction = "pca")
-p2<-DimPlot(neuron, dims=c(2,3),reduction = "pca")
-p3<-DimPlot(neuron, dims=c(3,4),reduction = "pca")
-p4<-DimPlot(neuron, dims=c(47,48),reduction = "pca")
-p5<-DimPlot(neuron, dims=c(48,49),reduction = "pca")
-p6<-DimPlot(neuron, dims=c(49,50),reduction = "pca")
+p1<-DimPlot(neuron, dims = c(1,2), reduction = "pca")
+p2<-DimPlot(neuron, dims = c(2,3), reduction = "pca")
+p3<-DimPlot(neuron, dims = c(3,4), reduction = "pca")
+p4<-DimPlot(neuron, dims = c(47,48), reduction = "pca")
+p5<-DimPlot(neuron, dims = c(48,49), reduction = "pca")
+p6<-DimPlot(neuron, dims = c(49,50), reduction = "pca")
 CombinePlots(plots = list(p1,p2,p3,p4,p5,p6))
 
 # plotting different PCs as heatmaps, top 3 and bottom 3
@@ -173,7 +168,6 @@ ElbowPlot(neuron)
 ```
 
 Looking at the ``ElbowPlot``, let's decide on how many PCs we will include to perform the clustering. Remember that using too many PCs, might find rare subtypes of cells but adds noise to the data; and using too few, we won't get enough information. This is a trial an error decision, so we never get it correct the first time! 
-
 
 * Select a PC where the STDDEV plateaus (PLATEAU): _____ 
 
@@ -228,8 +222,8 @@ head(top5)
 # Visualization
 DoHeatmap(neuron, top5$gene)
 VlnPlot(neuron, top5$gene[seq(1,60,by=5)])
-DotPlot(neuron, features=top5$gene[seq(1,60,by=5)])
-FeaturePlot(neuron, features = top5$gene[seq(1,60,by=5)] )
+DotPlot(neuron, features = top5$gene[seq(1,60,by=5)])
+FeaturePlot(neuron, features = top5$gene[seq(1,60,by=5)])
 ```
 
 >Q8. Do the selected markers differentiate between the clusters?
