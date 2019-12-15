@@ -18,13 +18,13 @@ For many of the following exercises we will make use of programs that are part o
 
 If these are not available, look [here](http://emboss.sourceforge.net/servers/#explorer)
 
-## Nucleotides to Aminoacids
+## Nucleotides to Open Reading Frames (ORF)
 
 Protein synthesis (translation) always starts at the codon AUG (translated to M). Let's examine the complete nucleotide sequence of the HIV genome: [genome_dna.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/genome_dna.fa). The EMBOSS program ``plotorf`` identifies open reading frames that start with such a codon and shows them graphically. Locate the program in one of the servers and run with default parameters. 
 
 Compare the positions of the predicted ORFs (green rectangles) to the following proteins and identify the frame in which these proteins were translated:
 
-| Protein name | Nucleotide positions | ORF (F1, F2,F3, R1, R2, R3|
+| Protein name | Nucleotide positions | ORF (F1, F2,F3, R1, R2, R3)|
 |--------------|----------------------|---|
 | GAG          |    336...1838         |   | 
 | POL          |   1631...4642         |   |
@@ -40,9 +40,9 @@ The program will create two output files in the same page: ``outfile`` and ``out
 
 Look at the amino acid sequences for the first 120 nucleotides in the sixpack ``outfile``
 
->Q2. Is any of the reading frames likely to encode a protein?
+>Q2. Is any of the reading frames likely to encode a protein? How could you tell?
 
-This is the GAG protein:
+This is the GAG protein, you should be able to locate it in the sixpack ``outseq``:
 
 ```
 >Gag_protein gi|2801504|gb|AAC82593.1| Gag [Human immunodeficiency virus 1]
@@ -55,7 +55,7 @@ QGVGGPGHKARVLAEAMSQVTNSATIMMQRGNFRNQRKIVKCFNCGKEGHTARNCRAPRKKGCWKCGKEG
 HQMKDCTERQANFLGKIWPSYKGRPGNFLQSRPEPTAPPEESFRSGVETTTPPQKQEPIDKELYPLTSLR
 SLFGNDPSSQ
 ```
->Q3. Comparing this protein sequence with your ``sixpack`` results, is the GAG protein encoded by this mRNA?
+>Q3. How many other ORFs were predicted from the ``GAG mRNA``?
 
 ## BLAST and homologues to HIV proteins
 
@@ -63,22 +63,22 @@ Acquired Immune Deficiency Syndrome (AIDS) is caused by two closely related vari
 
 To identify similar proteins in other organisms we use BLAST, which you can reach at [NCBI](https://blast.ncbi.nlm.nih.gov/Blast.cgi).
 
-Use the ``rev_prot.fa`` (the reverse transcriptase in HIV) and use it as query
- at the NCBI BLAST. Select ``Swissprot`` as database and run. Once it finished, click on``Formatting options``, select ``Old View``, tick ``NCBI-gi``and ``Reformat``.
+Use the [rev_prot.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/rev_prot.fa) (the reverse transcriptase in HIV) and use it as query at the NCBI BLAST. Select ``Swissprot`` as database and run. 
 
-You should find numerous hits that correspond to REV proteins from different HIV-1 isolates, that have good e-values (e-values smaller than 0.001). Compare some of this hits to the ones that have e-values greater than 0.001.
+Once it finished, go to the ``Graphic summary`` tab, there you can see the different hits found and their corresponding alignment score.
 
->Q4. List some differences
+Go to the ``Taxonomy`` tab.
 
-You may also find hits to REV proteins from human HIV-2 and monkey viruses named Simian immunodeficiency virus (SIV). (These have names in swissprot REV_HV2* and REV_SIV*, respectively).
+>Q4. Are you able to find REV proteins from human (HIV-2) and monkey (SIV).
 
->Q5. How many hits to HIV-2 REV and SIV REV do you find? 
+Now check the ``Alignment`` tab. You should find numerous hits that correspond to REV proteins from different HIV-1 isolates, that have good e-values (e-values smaller than 0.001). Compare some of this hits to the ones that have e-values greater than 0.001.
 
+>Q5. List some differences
 
 Multiple alignments - Origin of HIV
 -----------------------------------
 
-``env_prot.fa`` has 13 different protein sequences from isolates of HIV1, HIV2, chimpanzee (SIVCZ) and macaque monkey (SIVM1 and SIVML).
+[env_prot.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/env_prot.fa) has 13 different protein sequences from isolates of HIV1, HIV2, chimpanzee (SIVCZ) and macaque monkey (SIVM1 and SIVML).
 
 Go to [ClustalO](http://www.ebi.ac.uk/Tools/msa/clustalo/), the web interface of a multiple sequence alignment program. Upload the ``env_prot.fa`` file. Check that you are selecting ``protein`` as format and run with default parameters.
 
@@ -90,9 +90,9 @@ Remember that a summary of conservation is given below the sequences.
  * **:** indicates positions with strong functional conservation, and 
  * **.** indicates positions with weaker functional conservation.
 
->Q6. Are you able to identify two major groups? What sequences are contained in the respective groups?
+>Q6. Can you conclude anything from this alignment in terms of the relationship of the proteins?
 
-Select ``Phylogenetic Tree``.You will see the phylogenetic tree (evolutionary order) of your sequences.
+Select ``Phylogenetic Tree``. You will see the phylogenetic tree (evolutionary order) of your sequences.
 
 >Q7. What does this tree tell us about the phylogenetic relationship of HIV-1, HIV-2 and SIV?
 
@@ -102,7 +102,7 @@ When you've thought about the problem, you can read this brief [explanation](htt
 
 A number of drugs against HIV have been developed. One example is AZT which acts as an inhibitor to the reverse transcriptase (RT) encoded by the HIV genome. AZT binds to the active site of the RT and as a result blocks its polymerase activity. However, the mutation frequency of the HIV genome is very high, and resistance to AZT develops easily. This typically occurs by changing amino acids close to the active site so that the affinity for AZT is reduced.
 
-The ``rt_isolates.fa`` file contains amino acid sequences of the RT from AZT resistant as well as sensitive strains. 
+The [rt_isolates.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/rt_isolates.fa) file contains amino acid sequences of the RT from AZT resistant as well as sensitive strains. 
 
 Use [ClustalO](http://www.ebi.ac.uk/Tools/msa/clustalo/) again and make a multiple alignment of the RT isolates.
 
@@ -120,40 +120,38 @@ Examine closely the alignment. You should be able to identify two amino acid pos
 
 Now let's identify the key elements that are targeted to generate treatments for an HIV infection and understand how the HIV virus responds by creating resistance to these drugs.
 
-[1RTD](https://www.ncbi.nlm.nih.gov/Structure/pdb/1RTD) is an X-ray crystallography structure of HIV-1 RT in complex with DNA. Open the link, this will take you to the Structure database at NCBI.  In the ``Molecular Graphic`` window, you will find a link to ``launch the full feature in iCn3D``, follow the link.
+[1RTD](https://www.ncbi.nlm.nih.gov/Structure/pdb/1RTD) is an X-ray crystallography structure of HIV-1 RT in complex with DNA. Open the link, this will take you to the ``Structure database`` at NCBI.  In the ``Molecular Graphic`` window, you will find a link to ``full feature viewer``, follow the link.
 
-Under ``Structure``, click on ``1RTD``. You will see how the whole structure is highlighted. Then select: 
+Under ``Sequences and Annotations``, you will see all the different molecules of ``1RTD``:
 
-```
-Surface -> Type -> Molecular Surface
-```
+Two proteins:
+ * chainA in light gray (1RTD_A). 
+ * chainB in yellow (1RTD_B).  
 
-Look at the structure from different angles by dragging with the mouse. You will identify the following:
+Two nucleotide sequences:
+ * the DNA-RNA complex, in blue and pink respectively (1RTD_E and 1RTD_F)
 
- * chainA in light gray (1RTD_A). It is composed of two domains: 
-   * the polymerase domain: that catalyzes the polymerization of a complementary DNA strand using an RNA template
-   * the RNase H domain: that catalyzes degradation of the RNA template
- * chainB in yellow (1RTD_B).  Composed only of a polymerase domain
- * In blue and pink you see the DNA-RNA complex (1RTD_E and 1RTD_F)
-
-To identify other components, select 
-
-```
-Surface -> Type -> Remove``. Then ``Style -> Proteins -> Hide
-```
-
-Now you can easily  see the DNA-RNA complex together with:
-
+And some chemicals:
  * Four magnesium ions in green (1RTD_MG, 1RTD_MG2,1RTD_MG2 and 1RTD_MG4) that are needed to stabilize the structural conformation
  * A thyamine (T), that will be incorporated to the DNA by this machinery
 
-Let's put back chainA. Under ``Chain``, select ``1RTD_A`` and then:
+Look at the structure from different angles by dragging the mouse while pressing its left button.
+
+Let's clean the structure. Select ``1RTD_A`` in the right panel and click on:
+
+```
+Style -> Proteins -> Hide
+```
+
+Do the same with ``1RTD_B``. You now can easily see the DNA-RNA complex together with the MG and T molecules.
+
+Let's put back chainA. Select ``` and then:
 
 ```
 Style -> Protein -> Ribbon
 ```
 
-You can see how the DNA-RNA complex is sitting along the protein guiding it to incorporate the thyamine. Let's focus on the "hand":
+You can see how the DNA-RNA complex is sitting along the protein guiding it to incorporate the thyamine. Let's focus on the "hand". Select ``1RTD_A`` from the ``Sequences and Annotations`` window, then click on:
 
 ```
 Style -> Protein -> Hide
@@ -172,7 +170,7 @@ Select: .A:1-324
 Name:   polymerase 
 ```
 
-Click on ``Save Selection``. Under ``Custom``, select ``polymerase`` and then:
+Click on ``Save Selection to Defined Sets``. To view our defined sets, click ``Select -> Defined Sets``, a new window will appear with all the different molecules. Scroll down and select ``polymerase``, then:
 
 ```
 Style -> Protein -> Ribbon
@@ -186,10 +184,9 @@ Select: .A:245-324
 Name:   thumb
 ```
 
-Click on ``Save Selection``. Under ``Custom``, select ``thumb`` and then:
+Click on ``Save Selection to Defined Sets``. Under the ``Select sets`` window, select ``thumb`` and then:
 
 ```
-Style -> Protein -> Ribbon
 Color -> Unicolor -> Yellow
 ```
 
@@ -206,7 +203,7 @@ Select: .A:110,185,186
 Name:   aspartates
 ```
 
-Click on ``Save Selection``. Under ``Custom``, select ``aspartates`` and then:
+Click on ``Save Selection to Defined Sets``. Under the ``Select sets`` window, select ``aspartates`` and then:
 
 ```
 Style -> Protein -> Sphere
@@ -220,9 +217,10 @@ Select: .A:183
 Name:   tyrosine
 ```
 
-Click on ``Save Selection``. Under ``Custom``, select ``tyrosine`` and then:
+Click on ``Save Selection to Defined Sets``. Under the ``Select sets`` window, select ``tyrosine`` and then:
 
-```Style -> Protein -> Sphere
+```
+Style -> Protein -> Sphere
 Color -> Unicolor -> Gray
 ```
 
