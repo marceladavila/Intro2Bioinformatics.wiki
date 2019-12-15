@@ -213,11 +213,11 @@ pheatmap(top2heatmap_Mean, main = "VL_vs_Ctrl Significant DE genes (0.01)", anno
 
 ***
 
-## [Next: scRNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/4_scRNAseq)
+### [Next: scRNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/4_scRNAseq)
 
-## [Previous: RNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_RNAseq)
+### [Previous: RNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_RNAseq)
 
-## [Home: Intro2Bioinformatics](https://github.com/marceladavila/Intro2Bioinformatics/wiki)
+### [Home: Intro2Bioinformatics](https://github.com/marceladavila/Intro2Bioinformatics/wiki)
 
 ***
 
