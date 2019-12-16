@@ -271,9 +271,7 @@ In a previous exercise, you aligned RT sequences from AZT resistant strains usin
 
 ***
 
-### [Next: RNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_RNAseq)
-
-### [Previous: Information Resources](https://github.com/marceladavila/Intro2Bioinformatics/wiki/1_Information_resources)
+### [Next: RNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/2_RNAseq)
 
 ### [Home: Intro2Bioinformatics](https://github.com/marceladavila/Intro2Bioinformatics/wiki)
 
