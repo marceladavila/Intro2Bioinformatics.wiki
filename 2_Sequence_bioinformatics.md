@@ -110,10 +110,6 @@ Examine closely the alignment. You should be able to identify two amino acid pos
 
 >Q8. What are these positions and what are the amino acid changes?
 
-***
-**If you have time at the end of the practical feel free to do this section**
-***
-
 ## HIV-1 RT structure
 
 [This](https://www.youtube.com/watch?v=RO8MP3wMvqg) is an animation describing in a simple manner the life cycle of the HIV virus and explains how the virus may be battled through inhibition of critical mechanisms. And [this](https://www.youtube.com/watch?v=h7V1eVwxV_c) other video explains in more detail the mechanism of action for the Reverse Transcriptase (RT) inhibitors in HIV treatment.
