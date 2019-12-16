@@ -1,15 +1,53 @@
 ## Master Medical Biometry/Biostatistics, Introduction to Bioinformatics, Medizinische Fakultät Heidelberg
 ***
 
-**The purpose of these exercises is to introduce common procedures in biological sequence alignment and software frequently used.**
+**The purpose of these exercises is to introduce you to common databases and procedures in bionformatics.**
 
 > Provide answers to questions that are marked with 'Q'.
    
-HIV (Human Immunodeficiency Virus) is a lentivirus (a type of retrovirus), i.e. it has an RNA genome and replicates through a DNA intermediate. The HIV genome contains only 9 genes. A schematic view of the HIV genome is shown below.
+HIV (Human Immunodeficiency Virus) is a lentivirus (a type of retrovirus), i.e. it has an RNA genome and replicates through a DNA intermediate. Let's investigate more about it.
 
-***
-<img src="https://github.com/bcfgothenburg/VT18/blob/master/HIV_GME.JPG" width="80%">.
-***
+## Information Resources: NCBI
+
+Go to the [NCBI](https://www.ncbi.nlm.nih.gov/) database. Enter ``HIV`` in the search field and see how many hits you get in the different databases. Click on the **Genome database**.
+
+>Q. How many HIV entries do you have?
+
+Click on the ``Human immunodeficiency virus 1 overview``.
+
+>Q. How big is the HIV genome (how many nucleotides)? How many proteins in total can be encoded?
+
+Let's look into the genomic structure. In the right panel, under ``Related information``, click on ``Gene``. You will be redirected to the **Gene database**, where you will have information about the HIV genes.
+
+>Q. Is there any protein encoded in the reverse strand, which one?
+
+Click on the ``gag-pol`` gene. Under the  ``Genomic context`` section, you can see how the genes are distributed across the HIV genome. In red we see the ``gag-pol`` gene. 
+
+>Q. There is a gene that overlaps with ``gag-pol``, which gene is it?
+
+Under the ``Genomic regions, transcripts, and products`` section we have a more detailed representation of the genomic context. In green we have the genes, while in red we have the proteins they encode for. Zoom out all the way, until you see the entire genome.
+
+>Q. How long is the ``gag-pol`` gene and its protein? How about the ``env`` gene and its protein? Hint: Hover over the gene/protein.
+
+>Q. Which is the smallest protein?
+
+Now let's focus on the ``gag-pol`` protein, which is essential for the virus as it aids in the binding of the virus to the plasma membrane, promotes protein-protein interactions, recruits viral proteins, packs genomic RNA and generated complementary DNA from viral RNA (reverse transcription).
+
+In the right panel, under ``Related information``, click on ``Protein``. You will be redirected to the **Protein database**. You will get a list of potential hits to the ``gag-pol`` protein. Select the correct entry (you can check the length of the protein for instance) and click on it. Detailed information about the protein will be displayed.
+
+>Q. Which are the two subunits in charge of the reverse transcription? How are they different? Hint: Read under ``mat_pepetide``
+
+Make a note on their location.
+
+>Q. Are there any 3D structures available for the ``gag-pol`` protein, how many? Hint: Look at the right panel.
+
+_Note: At the end of the practical we will see in more detail one of these structures_
+
+Let's visualize the functional domains that this protein has. In the right panel, under "Related information", click on ``CDD Search Results``. You will be redirected to the **Conserved Domains database** and you will be able to visualize the different parts of the ``gag-pol`` protein. 
+
+>Q. Which domains are found within the p66 subunit? Hint: Make us of the positions you make a note of.
+
+## Sequence Bioinformatics
 
 For many of the following exercises we will make use of programs that are part of the EMBOSS package (The European Molecular Biology Open Source Software Suite). Use any of these EMBOSS Explorer servers:
 
@@ -18,7 +56,8 @@ For many of the following exercises we will make use of programs that are part o
 
 If these are not available, look [here](http://emboss.sourceforge.net/servers/#explorer)
 
-## Nucleotides to Open Reading Frames (ORF)
+### Nucleotides to Open Reading Frames (ORF)
+
 
 Protein synthesis (translation) always starts at the codon AUG (translated to M). Let's examine the complete nucleotide sequence of the HIV genome: [genome_dna.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/genome_dna.fa). The EMBOSS program ``plotorf`` identifies open reading frames that start with such a codon and shows them graphically. Locate the program in one of the servers and run with default parameters. 
 
@@ -29,8 +68,9 @@ Compare the positions of the predicted ORFs (green rectangles) to the following 
 | GAG          |    336...1838         |   | 
 | POL          |   1631...4642         |   |
 | ENV          |   5771...8341         |   |
+| ASP          |   6919...7488         |   |
 
->Q1. How long is the HIV genome (How many nucleotides)? Do the predictions from ``plotorf`` correspond to the real encoded proteins?
+>Q. Do the predictions from ``plotorf`` correspond to the real encoded proteins? Hint: Remember the [table](https://www.ncbi.nlm.nih.gov/gene?LinkName=genome_gene&from_uid=10319) from the ``Gene database`` from NCBI
 
 ## Translation of nucleotide sequences
 
@@ -40,7 +80,7 @@ The program will create two output files in the same page: ``outfile`` and ``out
 
 Look at the amino acid sequences for the first 120 nucleotides in the sixpack ``outfile``
 
->Q2. Is any of the reading frames likely to encode a protein? How could you tell?
+>Q. Is any of the reading frames likely to encode a protein? How could you tell?
 
 This is the GAG protein, you should be able to locate it in the sixpack ``outseq``:
 
@@ -55,9 +95,9 @@ QGVGGPGHKARVLAEAMSQVTNSATIMMQRGNFRNQRKIVKCFNCGKEGHTARNCRAPRKKGCWKCGKEG
 HQMKDCTERQANFLGKIWPSYKGRPGNFLQSRPEPTAPPEESFRSGVETTTPPQKQEPIDKELYPLTSLR
 SLFGNDPSSQ
 ```
->Q3. How many other ORFs were predicted from the ``GAG mRNA``?
+>Q. How many other ORFs were predicted from the ``GAG mRNA``?
 
-## BLAST and homologues to HIV proteins
+### BLAST and homologues to HIV proteins
 
 Acquired Immune Deficiency Syndrome (AIDS) is caused by two closely related variants of Human Immunodeficiency Virus one (HIV-1) and Human Immunodeficiency Virus two (HIV-2). HIV-1 is responsible for the global pandemic, while HIV-2 has, until recently, been restricted to West Africa and appears to be less virulent in its effects. Viruses related to HIV have been found in many species of non-human primates (monkeys, apes, ...) and have been named Simian Immunodeficiency Virus, SIV.
 
@@ -69,14 +109,13 @@ Once it finished, go to the ``Graphic summary`` tab, there you can see the diffe
 
 Go to the ``Taxonomy`` tab.
 
->Q4. Are you able to find REV proteins from human (HIV-2) and monkey (SIV).
+>Q. Are you able to find REV proteins from human (HIV-2) and monkey (SIV).
 
 Now check the ``Alignment`` tab. You should find numerous hits that correspond to REV proteins from different HIV-1 isolates, that have good e-values (e-values smaller than 0.001). Compare some of this hits to the ones that have e-values greater than 0.001.
 
->Q5. List some differences
+>Q. List some differences
 
-Multiple alignments - Origin of HIV
------------------------------------
+### Multiple alignments - Origin of HIV
 
 [env_prot.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/env_prot.fa) has 13 different protein sequences from isolates of HIV1, HIV2, chimpanzee (SIVCZ) and macaque monkey (SIVM1 and SIVML).
 
@@ -90,15 +129,15 @@ Remember that a summary of conservation is given below the sequences.
  * **:** indicates positions with strong functional conservation, and 
  * **.** indicates positions with weaker functional conservation.
 
->Q6. Can you conclude anything from this alignment in terms of the relationship of the proteins?
+>Q. Can you conclude anything from this alignment in terms of the relationship of the proteins?
 
 Select ``Phylogenetic Tree``. You will see the phylogenetic tree (evolutionary order) of your sequences.
 
->Q7. What does this tree tell us about the phylogenetic relationship of HIV-1, HIV-2 and SIV?
+>Q. What does this tree tell us about the phylogenetic relationship of HIV-1, HIV-2 and SIV?
 
 When you've thought about the problem, you can read this brief [explanation](http://www.cbs.dtu.dk/dtucourse/cookbooks/gorm/phd.malign.phylo/HIV-phylogeny.php)
 
-## Multiple alignments - HIV drug resistance
+### Multiple alignments - HIV drug resistance
 
 A number of drugs against HIV have been developed. One example is AZT which acts as an inhibitor to the reverse transcriptase (RT) encoded by the HIV genome. AZT binds to the active site of the RT and as a result blocks its polymerase activity. However, the mutation frequency of the HIV genome is very high, and resistance to AZT develops easily. This typically occurs by changing amino acids close to the active site so that the affinity for AZT is reduced.
 
@@ -108,9 +147,9 @@ Use [ClustalO](http://www.ebi.ac.uk/Tools/msa/clustalo/) again and make a multip
 
 Examine closely the alignment. You should be able to identify two amino acid positions that have been mutated in all the AZT resistant strains. These mutations are responsible of their resistance to the drug. 
 
->Q8. What are these positions and what are the amino acid changes?
+>Q. What are these positions and what are the amino acid changes?
 
-## HIV-1 RT structure
+### HIV-1 RT structure
 
 [This](https://www.youtube.com/watch?v=RO8MP3wMvqg) is an animation describing in a simple manner the life cycle of the HIV virus and explains how the virus may be battled through inhibition of critical mechanisms. And [this](https://www.youtube.com/watch?v=h7V1eVwxV_c) other video explains in more detail the mechanism of action for the Reverse Transcriptase (RT) inhibitors in HIV treatment.
 
@@ -224,7 +263,7 @@ See how all these key elements are situated close to each other, coordinating th
 
 In a previous exercise, you aligned RT sequences from AZT resistant strains using ClustalO. You identified two residues that are mutated in all three AZT resistant isolates. Highlight these positions in the structure.
 
->Q9. How could these mutations interfere in the treatment of HIV?
+>Q. How could these mutations interfere in the treatment of HIV?
 
 
 ### Well done! Now you have a general understanding about some of the basic analysis in Sequence Bioinformatics
