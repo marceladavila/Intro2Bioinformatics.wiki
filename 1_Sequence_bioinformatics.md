@@ -180,7 +180,7 @@ Style -> Proteins -> Hide
 
 Do the same with ``1RTD_B``. You now can easily see the DNA-RNA complex together with the MG and T molecules.
 
-Let's put back chainA. Select ``` and then:
+Let's put back chainA. Select ``1RTD_A`` and then:
 
 ```
 Style -> Protein -> Ribbon
