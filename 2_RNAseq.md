@@ -209,7 +209,7 @@ pheatmap(top2heatmap_Mean, main = "VL_vs_Ctrl Significant DE genes (0.01)", anno
 >Q8. What can you conclude from this heatmap?  Are the plotted genes in your top 20 most up/down regulated present in this list? 
 
 
-### Well done! Now you have a general understanding on analyzing RNseq data
+### Well done! Now you have a general understanding on analyzing RNAseq data
 
 ***
 
