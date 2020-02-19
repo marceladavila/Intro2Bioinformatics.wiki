@@ -6,6 +6,7 @@ Some exercises for the course:
 * Bulk and single cell:
      * RNAseq: [Visceral leishmaniasis](https://github.com/marceladavila/Intro2Bioinformatics/wiki/2_RNAseq)
      * snRNAseq: [Mouse brain cells](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_scRNAseq)
-***
-### Next: Information resources
+
+If we have time:
+* Mutation identification: [Alpers disease](https://github.com/marceladavila/Intro2Bioinformatics/wiki/4_SNP) 
 ***
