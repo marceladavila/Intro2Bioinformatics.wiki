@@ -74,7 +74,7 @@ colnames(counts) <- sampleNames
 head(counts)
 ```
 
-And construct the main data object. The ``DESeqDataSetFromMatrix`` function constructs a DESeq2 data set object integrating, the counts, the samples description and the experimental design:
+And construct the main data object. The ``DESeqDataSetFromMatrix`` function constructs a DESeq2 data set object integrating the counts, the samples description and the experimental design:
  
 ```r
 # Creating the DESeqDataSet
@@ -84,7 +84,7 @@ head(dds)
 
 ## Quality control and dimensional reduction
 
-One of the first things that we need to is to assess the overall similarity between the samples. We can create a PCA plot:
+One of the first things that we need to do is to assess the overall similarity between the samples. We can create a PCA plot:
 
 ```r
 # Data transformation
