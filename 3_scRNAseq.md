@@ -212,7 +212,7 @@ table(neuron.markers$cluster)
 
 >Q7. Which is the cluster with the least amount of marker genes?
 
-Let's select the first 5 markers for each cluster and visualize them:
+Let's select the first 5 markers for each cluster and visualize them. Replace ``REDUCTION`` with ``pca``, ``tsne`` or ``umap``, depending on which visualization you want to display:
 
 ```r
 # Identifying markers
@@ -223,7 +223,7 @@ head(top5)
 DoHeatmap(neuron, top5$gene)
 VlnPlot(neuron, top5$gene[seq(1,60,by=5)])
 DotPlot(neuron, features = top5$gene[seq(1,60,by=5)])
-FeaturePlot(neuron, features = top5$gene[seq(1,60,by=5)])
+FeaturePlot(neuron, features = top5$gene[seq(1,60,by=5)], reduction = REDUCTION)
 ```
 
 >Q8. Do the selected markers differentiate between the clusters?
