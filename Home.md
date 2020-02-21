@@ -7,6 +7,5 @@ Some exercises for the course:
      * RNAseq: [Visceral leishmaniasis](https://github.com/marceladavila/Intro2Bioinformatics/wiki/2_RNAseq)
      * snRNAseq: [Mouse brain cells](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_scRNAseq)
 
-If we have time:
-* Mutation identification: [Alpers disease](https://github.com/marceladavila/Intro2Bioinformatics/wiki/4_SNP) 
+
 ***
