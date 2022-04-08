@@ -55,8 +55,12 @@ str(neuron.data)
 Now we create a ``Seurat object`` where counts and all metadata will be stored. While creating the object, we can start doing some filtering, for instance, we can remove genes that are lowly expressed (``min.cells``) and cells that have too little amount of genes (``min,.features``): 
 
 ```r
-# Creating the seurat object, you can use different thresholds for the amount of cells and genes (features)
-neuron <- CreateSeuratObject(counts = neuron.data, project = "neuron", min.cells = 3, min.features = 200)
+# Creating the seurat object, you can use different thresholds for the 
+#  amount of cells and genes (features)
+neuron <- CreateSeuratObject(counts = neuron.data, 
+                             project = "neuron", 
+                             min.cells = 3, 
+                             min.features = 200)
 str(neuron)
 ```
 
@@ -69,7 +73,8 @@ Here we will remove cells and genes that can create biases due to cell duplicate
 First, let's calculate the percentage of mitochondrial gene expression for every cell, this will give us an idea of the quality of the cells, for example, high proportions of mitochondrial genes indicate the loss of cytoplasmic RNA (e.g., perforated cells).
 
 ```r
-# Calculating mitochondrial content, in this case mitochondrial genes are annotates as "mt-Cytb"
+# Calculating mitochondrial content, in this case mitochondrial
+# genes are annotates as "mt-Cytb"
 neuron[["percent.mt"]] <- PercentageFeatureSet(neuron, pattern = "^mt-") 
 head(neuron[[]])
 summary(neuron[["percent.mt"]])
@@ -81,10 +86,11 @@ Now let's visualize these metrics, using different types of plots:
 
 ```r
 # Histograms
+mycolor="ADD_YOUR_COLOR_HERE"
 par(mfrow = c(2,2))
-hist(neuron[["nCount_RNA"]][,1], breaks = 50, col = "skyblue", main = "" , xlab = "nCount_RNA")
-hist(neuron[["nFeature_RNA"]][,1], breaks = 50, col = "skyblue", main = "Gene content", xlab = "nFeature_RNA")
-hist(neuron[["percent.mt"]][,1], breaks = 50, col = "skyblue", main = "Mitochondrial content", xlab = "percent.mt")
+hist(neuron[["nCount_RNA"]][,1], breaks = 50, col = mycolor, main = "" , xlab = "nCount_RNA") 
+hist(neuron[["nFeature_RNA"]][,1], breaks = 50, col = mycolor, main = "Gene content", xlab = "nFeature_RNA")
+hist(neuron[["percent.mt"]][,1], breaks = 50, col = mycolor, main = "Mitochondrial content", xlab = "percent.mt")
 par(mfrow = c(1,1))
 
 # Violin plot
@@ -108,7 +114,8 @@ Using the plots, try to decide on some thresholds to filter our data:
 Once you have decided, use these values in the following code to filter the bad quality data:
 
 ```r
-neuron <- subset(neuron, subset = nFeature_RNA > MIN_F & nFeature_RNA < MAX_F & percent.mt < MAX_MT)
+neuron <- subset(neuron, 
+          subset = nFeature_RNA > MIN_F & nFeature_RNA < MAX_F & percent.mt < MAX_MT)
 str(neuron)
 
 ```
@@ -121,11 +128,15 @@ Now let's normalize the data so that we can compare the cells to each other and 
 
 ```r
 # Data normalization
-neuron <- NormalizeData(neuron, normalization.method = "LogNormalize", scale.factor = 10000)
+neuron <- NormalizeData(neuron, 
+                        normalization.method = "LogNormalize", 
+                        scale.factor = 10000)
 #str(neuron)
 
 # Identifying the most varialb genes
-neuron <- FindVariableFeatures(neuron, selection.method = "vst", nfeatures = 2000)
+neuron <- FindVariableFeatures(neuron, 
+                               selection.method = "vst", 
+                               nfeatures = 2000)
 #str(neuron)
 
 # Selecting the top 10 variable genes
@@ -137,7 +148,8 @@ top10
 Now let's visualize  all the genes, indicating which are the most variable ones and labeling the 10 genes that we selected:
 
 ```r
-variableGenes <- VariableFeaturePlot(neuron);LabelPoints(plot = variableGenes, points = top10)
+variableGenes <- VariableFeaturePlot(neuron)
+LabelPoints(plot = variableGenes, points = top10)
 ```
 
 Next we will scale the data and run a PCA:
@@ -176,7 +188,7 @@ Once you have decided, use this value in the following code to perform the clust
 ```r
 # First we find the neighbors
 neuron <- FindNeighbors(neuron, dims = 1:PLATEAU)
-#str(neuron)
+# str(neuron)
 
 # Then we find the clusters (you can change the resolution, where lower values will give you more clusters)
 neuron <- FindClusters(neuron, resolution = 0.2)
@@ -202,7 +214,10 @@ In this part of the analysis, we will find genes that helps us to differentiate 
 
 ```r
 # loop of comparissons: 1 vs all, 2 vs all, etc
-#neuron.markers <- FindAllMarkers(neuron, only.pos = TRUE, min.pct = 0.25, logfc.threshold = 0.0001)
+# neuron.markers <- FindAllMarkers(neuron, 
+#                                  only.pos = TRUE, 
+#                                  min.pct = 0.25, 
+#                                  logfc.threshold = 0.0001)
 
 # loading the results object from the FindAllMarkers function
 neuron.markers <- readRDS(file = "neuron_markers.rds")
