@@ -42,6 +42,7 @@ Load the following libraries:
 library(DESeq2)
 library(pheatmap)
 library(RColorBrewer)
+library(EnhancedVolcano)
 ```
 Let's define the metadata for our samples, this will set the colors to be displayed in our graphs and define the grouping for the analysis:
 
@@ -50,17 +51,13 @@ Let's define the metadata for our samples, this will set the colors to be displa
 sampleNames <- c("Ctrl1", "Ctrl2", "Ctrl3", "Ctrl4", "Ctrl5", "VL1", "VL2", "VL3")
 
 # Defining the sample grouping
-conditionNames <- data.frame(condition = c("Ctrl", "Ctrl", "Ctrl", "Ctrl", "Ctrl", "VL", "VL", "VL"))
+conditionNames <- data.frame(condition = c(rep("Ctrl",5), rep("VL",3)))
 
 # Defining the Control and the Visceral Leishmaniasis group for plotting
-annotation_col <- data.frame(
-  Type = c("Ctrl", "Ctrl", "Ctrl", "Ctrl", "Ctrl", "VL", "VL", "VL")
-)
+annotation_col <- data.frame(Type = c(rep("Ctrl",5), rep("VL",3)))
 
 # Defining the colors by group for plotting 
-annotation_colors <- list(
-  Type = c(Ctrl = "cadetblue2", VL = "deeppink3")
-)
+annotation_colors <- list(Type = c(Ctrl = "ADD_A_COLOR_HERE", VL = "ADD_A_COLOR_HERE"))
 
 rownames(annotation_col) = sampleNames
 ```
@@ -69,7 +66,11 @@ Now we load the gene counts:
 
 ```r
 # Reading the sample information 
-counts <- read.table("geneCounts.txt", header = TRUE, row.names = 1, sep = "\t", as.is = TRUE)
+counts <- read.table("geneCounts.txt", 
+                     header = TRUE, 
+                     row.names = 1, 
+                     sep = "\t", 
+                     as.is = TRUE)
 colnames(counts) <- sampleNames
 head(counts)
 ```
@@ -78,7 +79,9 @@ And construct the main data object. The ``DESeqDataSetFromMatrix`` function cons
  
 ```r
 # Creating the DESeqDataSet
-dds <- DESeqDataSetFromMatrix(countData = counts, colData = conditionNames, design =~ condition)
+dds <- DESeqDataSetFromMatrix(countData = counts, 
+                              colData = conditionNames, 
+                              design =~ condition)
 head(dds)
 ```
 
@@ -104,8 +107,17 @@ rownames(sampleDistMtx) <- sampleNames
 colnames(sampleDistMtx) <- sampleNames
 
 # Plotting the distances
-hmcol = colorRampPalette( rev(brewer.pal(9, "Blues")) )(100)
-pheatmap(sampleDistMtx, cluster_rows = sampleDist, cluster_cols = sampleDist, main = "Sample distances", fontsize_row = 12, annotation_col = annotation_col, annotation_colors = annotation_colors, col = hmcol)
+# Select between Blues, Reds, Purples, Oranges or Greens
+hmcol = colorRampPalette( rev(brewer.pal(9, "ADD_HERE_YOUR_COLOR")) )(100)
+
+pheatmap(sampleDistMtx, 
+         cluster_rows = sampleDist, 
+         cluster_cols = sampleDist, 
+         main = "Sample distances", 
+         fontsize_row = 12, 
+         annotation_col = annotation_col, 
+         annotation_colors = annotation_colors, 
+         col = hmcol)
 ```
 
 >Q1. Is the clustering consistent with our different groups? 
@@ -134,7 +146,12 @@ You can create a histogram of the padjusted and an MA-plot to inspect if there i
 
 ```r
 # Padjusted histogram
-hist(res$padj, breaks = 100, col = "skyblue", border = "slateblue", main = "VL_vs_Ctrl", xlab = "padj")
+hist(res$padj, 
+     breaks = 100, 
+     col = "ADD_YOUR_COLOR_HERE", 
+     border = "ADD_YOUR_COLOR_HERE", 
+     main = "ADD_YOU_TITLE_HERE", 
+     xlab = "ADD_THE_X_AXIS_TITLE_HERE")
 
 # MA-plot
 plotMA(res, main = "VL_vs_Ctrl", ylim = c(-5,5))
@@ -157,7 +174,8 @@ res <- res[ !is.na(res$padj), ]
 We can now explore our data a little bit more. We can focus on genes that are significant according to some criteria: false discovery rate (FDR) or log fold change. For example, we can filter the results so that 1% are expected to be false positives (genes with no actual difference in expression):
 
 ```r
-res_sig <- res[ which(res$padj < 0.01), ]
+alfa=ADD_YOUR_THRESHOLD_HERE
+res_sig <- res[ which(res$padj < alfa), ]
 res_sig
 ```
 
@@ -166,7 +184,7 @@ res_sig
 To see the top 20 most upregulated genes:
 
 ```r
-top=20
+top=ADD_YOUR_THRESHOLD_HERE
 print(as.matrix(res_sig[ order(res_sig$log2FoldChange, decreasing = TRUE),][1:top,]))
 ```
 
@@ -183,7 +201,11 @@ sig2heatmap_Mean <- sig2heatmap - rowMeans(sig2heatmap)
 colnames(sig2heatmap_Mean) <- sampleNames
 
 # Plotting
-pheatmap(sig2heatmap_Mean, main = "VL_vs_Ctrl Significant DE genes (0.01)", annotation_col = annotation_col, annotation_colors = annotation_colors, show_rownames = FALSE)
+pheatmap(sig2heatmap_Mean, 
+         main = paste("VL_vs_Ctrl Significant DE genes (",alfa,")",sep=" "), 
+         annotation_col = annotation_col, 
+         annotation_colors = annotation_colors, 
+         show_rownames = FALSE)
 ```
 
 >Q7. What can you conclude from the heatmap?
@@ -203,11 +225,30 @@ top2heatmap_Mean <- top2heatmap - rowMeans(top2heatmap)
 colnames(top2heatmap_Mean) <- sampleNames
 
 # Plotting
-pheatmap(top2heatmap_Mean, main = "VL_vs_Ctrl Significant DE genes (0.01)", annotation_col = annotation_col, annotation_colors = annotation_colors)
+pheatmap(top2heatmap_Mean, 
+         paste("VL_vs_Ctrl Significant DE genes (",alfa,")",sep=" "),
+         annotation_col = annotation_col, 
+         annotation_colors = annotation_colors)
 ```
 
 >Q8. What can you conclude from this heatmap?  Are the plotted genes in your top 20 most up/down regulated present in this list? 
 
+And all the genes at the same time:
+
+```r
+EnhancedVolcano(res,                                  # data to plot
+                lab = rownames(res),                  # labels (protein name)
+                x = "log2FC",                         # value to plot in the X-axis
+                y = "pvalue",                         # value to plot in the Y-axis
+                pCutoff = ADD_YOUR_THRESHOLD_HERE,    # cut off for the pvalue
+                FCcutoff = ADD_YOUR_TRHESHOLD_HERE,   # cut off for the fold change
+                title = "ADD_YOUR_TITLE_HERE",        # Title of the plot
+                subtitle = NULL,                      # Remove subtitle to create more space for the plot
+                caption = NULL,                       # Remove caption to create more space for the plot
+                legendPosition = "top",               # Position the legend on top of the plot
+                axisLabSize = 11,                     # Set font size for axis labels
+                labSize = 2.8,                        # Set font size for protein labels
+```
 
 ### Well done! Now you have a general understanding on analyzing RNAseq data
 
