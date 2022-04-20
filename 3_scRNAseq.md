@@ -19,7 +19,7 @@ The data was processed using [Cell Ranger](https://support.10xgenomics.com/singl
   * counted barcodes and UMIs
   * generated feature barcode matrices
   
-Download the ``filtered_gene_bc_matrices.zip`` folder from [GU-box](https://gubox.app.box.com/s/5xa13m4w0dhv5uinh6b47fylysfx1dca) and  unzip it.
+Download the [filtered_gene_bc_matrices.zip](https://drive.google.com/file/d/1x3dHC7f2w3SQ1dKRWkgBuw_OLdPX_mPc/view?usp=sharing) folder unzip it.
   
 ## Loading packages
 
@@ -41,6 +41,7 @@ Load the following libraries:
 ```r
 library(Seurat)
 library(dplyr)
+library(DT)
 ```
 
 And the count matrix:
@@ -80,7 +81,12 @@ head(neuron[[]])
 summary(neuron[["percent.mt"]])
 ```
 
->Q3. What is the maximum percentage of mitochondrial content? How many more genes are expressed between the cell with less genes and the cell with most genes? What is the average number of sequenced reads per sample?
+>Q3. What is the maximum percentage of mitochondrial content? 
+
+In the code above, replace ``percent.mt`` with ``nFeature_RNA`` (this indicates the number of genes quantified per cell) and rerun.
+
+>Q4.How many more genes are expressed between the cell with less genes and the cell with most genes? 
+
 
 Now let's visualize these metrics, using different types of plots:
 
@@ -88,8 +94,8 @@ Now let's visualize these metrics, using different types of plots:
 # Histograms
 mycolor="ADD_YOUR_COLOR_HERE"
 par(mfrow = c(2,2))
-hist(neuron[["nCount_RNA"]][,1], breaks = 50, col = mycolor, main = "" , xlab = "nCount_RNA") 
-hist(neuron[["nFeature_RNA"]][,1], breaks = 50, col = mycolor, main = "Gene content", xlab = "nFeature_RNA")
+hist(neuron[["nCount_RNA"]][,1], breaks = 50, col = mycolor, main = "Number of UMIs per cell (transcripts)" , xlab = "nCount_RNA") 
+hist(neuron[["nFeature_RNA"]][,1], breaks = 50, col = mycolor, main = "Number of genes detected per cellt", xlab = "nFeature_RNA")
 hist(neuron[["percent.mt"]][,1], breaks = 50, col = mycolor, main = "Mitochondrial content", xlab = "percent.mt")
 par(mfrow = c(1,1))
 
@@ -120,7 +126,7 @@ str(neuron)
 
 ```
 
->Q4. How many cells and genes were filtered out?
+>Q5. How many cells and genes were filtered out?
 
 ## Normalization, data scaling and dimensional reduction
 
@@ -143,7 +149,7 @@ neuron <- FindVariableFeatures(neuron,
 top10 <- head(VariableFeatures(neuron), 10)
 top10
 ```
->Q5. Do these genes have brain-related functions?
+>Q6. Do these genes have brain-related functions?
 
 Now let's visualize  all the genes, indicating which are the most variable ones and labeling the 10 genes that we selected:
 
@@ -206,14 +212,14 @@ tsne <- DimPlot(neuron, reduction = "tsne")
 CombinePlots(plots = list(pca,umap,tsne))
 ```
 
->Q6. What is your favorite visualization?
+>Q7. What is your favorite visualization?
 
 ## Differential expression
 
 In this part of the analysis, we will find genes that helps us to differentiate between the clusters, we call them ``marker genes``. You can either compare one cluster to another or one cluster against all other clusters. Here let's focus on one vs all. Since the following command takes more than 20 mins to complete, download the resulting object from [here](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/neuron_markers.rds) and load it with the following code:
 
 ```r
-# loop of comparissons: 1 vs all, 2 vs all, etc
+# loop of comparisons: 1 vs all, 2 vs all, etc
 # neuron.markers <- FindAllMarkers(neuron, 
 #                                  only.pos = TRUE, 
 #                                  min.pct = 0.25, 
@@ -225,7 +231,7 @@ head(neuron.markers)
 table(neuron.markers$cluster)
 ```
 
->Q7. Which is the cluster with the least amount of marker genes?
+>Q8. Which is the cluster with the least amount of marker genes?
 
 Let's select the first 5 markers for each cluster and visualize them. Replace ``REDUCTION`` with ``pca``, ``tsne`` or ``umap``, depending on which visualization you want to display:
 
@@ -233,6 +239,7 @@ Let's select the first 5 markers for each cluster and visualize them. Replace ``
 # Identifying markers
 top5 <- neuron.markers %>% group_by(cluster) %>% top_n(n = 5, wt = avg_logFC)
 head(top5)
+datatable(top5)
 
 # Visualization
 DoHeatmap(neuron, top5$gene)
@@ -241,7 +248,7 @@ DotPlot(neuron, features = top5$gene[seq(1,60,by=5)])
 FeaturePlot(neuron, features = top5$gene[seq(1,60,by=5)], reduction = REDUCTION)
 ```
 
->Q8. Do the selected markers differentiate between the clusters?
+>Q9. Do the selected markers differentiate between the clusters?
 
 ### Well done! Now you have a general understanding on analyzing scRNseq data
 ***
