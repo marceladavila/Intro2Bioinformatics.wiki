@@ -42,6 +42,8 @@ Load the following libraries:
 library(DESeq2)
 library(pheatmap)
 library(RColorBrewer)
+library(DT)
+library(kableExtra)
 library(EnhancedVolcano)
 ```
 Let's define the metadata for our samples, this will set the colors to be displayed in our graphs and define the grouping for the analysis:
@@ -154,7 +156,7 @@ hist(res$padj,
      xlab = "ADD_THE_X_AXIS_TITLE_HERE")
 
 # MA-plot
-plotMA(res, main = "VL_vs_Ctrl", ylim = c(-5,5))
+plotMA(res, main = "VL_vs_Ctrl")
 ```
 
 >Q3. What does the histogram tells you? What are the highest and lowest fold changes (approx) found in our dataset?
@@ -177,6 +179,8 @@ We can now explore our data a little bit more. We can focus on genes that are si
 alfa=ADD_YOUR_THRESHOLD_HERE
 res_sig <- res[ which(res$padj < alfa), ]
 res_sig
+
+datatable(as.matrix(res_sig))
 ```
 
 >Q5. How many significant genes do you have?
@@ -186,6 +190,10 @@ To see the top 20 most upregulated genes:
 ```r
 top=ADD_YOUR_THRESHOLD_HERE
 print(as.matrix(res_sig[ order(res_sig$log2FoldChange, decreasing = TRUE),][1:top,]))
+
+kbl(as.matrix(res_sig[ order(res_sig$log2FoldChange, decreasing = TRUE),][1:top,]), 
+    caption = "VL_vs_Ctrl Significant DE genes") %>%
+        kable_classic(full_width = F, html_font = "Cambria")
 ```
 
 >Q6. Make a note of the genes. Change the ``decreasing ``argument to ``FALSE``, what type of genes do you get? Make also a note of these genes.
@@ -226,7 +234,7 @@ colnames(top2heatmap_Mean) <- sampleNames
 
 # Plotting
 pheatmap(top2heatmap_Mean, 
-         paste("VL_vs_Ctrl Significant DE genes (",alfa,")",sep=" "),
+         main= paste("VL_vs_Ctrl Significant DE genes (",alfa,"-",top,"genes )",sep=" "),
          annotation_col = annotation_col, 
          annotation_colors = annotation_colors)
 ```
@@ -238,7 +246,7 @@ And all the genes at the same time:
 ```r
 EnhancedVolcano(res,                                  # data to plot
                 lab = rownames(res),                  # labels (protein name)
-                x = "log2FC",                         # value to plot in the X-axis
+                x = "log2FoldChange",                         # value to plot in the X-axis
                 y = "pvalue",                         # value to plot in the Y-axis
                 pCutoff = ADD_YOUR_THRESHOLD_HERE,    # cut off for the pvalue
                 FCcutoff = ADD_YOUR_TRHESHOLD_HERE,   # cut off for the fold change
@@ -248,6 +256,7 @@ EnhancedVolcano(res,                                  # data to plot
                 legendPosition = "top",               # Position the legend on top of the plot
                 axisLabSize = 11,                     # Set font size for axis labels
                 labSize = 2.8,                        # Set font size for protein labels
+                )
 ```
 
 ### Well done! Now you have a general understanding on analyzing RNAseq data
