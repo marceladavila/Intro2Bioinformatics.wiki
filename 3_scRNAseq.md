@@ -65,7 +65,7 @@ neuron <- CreateSeuratObject(counts = neuron.data,
 str(neuron)
 ```
 
->Q2. How many cells and genes do we have now? Was some of them removed?
+>Q2. How many cells and genes do we have now? Were some of them removed?
 
 ## Quality control and filtering
 
@@ -94,17 +94,35 @@ Now let's visualize these metrics, using different types of plots:
 # Histograms
 mycolor="ADD_YOUR_COLOR_HERE"
 par(mfrow = c(2,2))
-hist(neuron[["nCount_RNA"]][,1], breaks = 50, col = mycolor, main = "Number of UMIs per cell (transcripts)" , xlab = "nCount_RNA") 
-hist(neuron[["nFeature_RNA"]][,1], breaks = 50, col = mycolor, main = "Number of genes detected per cellt", xlab = "nFeature_RNA")
-hist(neuron[["percent.mt"]][,1], breaks = 50, col = mycolor, main = "Mitochondrial content", xlab = "percent.mt")
+hist(neuron[["nCount_RNA"]][,1], 
+     breaks = 50, 
+     col    = mycolor, 
+     main   = "Number of UMIs per cell (transcripts)",
+     xlab   = "nCount_RNA") 
+hist(neuron[["nFeature_RNA"]][,1], 
+     breaks = 50, 
+     col    = mycolor, 
+     main   = "Number of genes detected per cell", 
+     xlab   = "nFeature_RNA")
+hist(neuron[["percent.mt"]][,1], 
+     breaks = 50, 
+     col    = mycolor, 
+     main   = "Mitochondrial content", 
+     xlab   = "percent.mt")
 par(mfrow = c(1,1))
 
 # Violin plot
-VlnPlot(neuron, features = c("nCount_RNA", "nFeature_RNA", "percent.mt"), ncol = 3)
+VlnPlot(neuron, 
+        features = c("nCount_RNA", "nFeature_RNA", "percent.mt"), 
+        ncol = 3)
 
 # Scatter plots
-percent.mt <- FeatureScatter(neuron, feature1 = "nCount_RNA", feature2 = "percent.mt")
-nFeature_RNA <- FeatureScatter(neuron, feature1 = "nCount_RNA", feature2 = "nFeature_RNA")
+percent.mt <- FeatureScatter(neuron, 
+                             feature1 = "nCount_RNA", 
+                             feature2 = "percent.mt")
+nFeature_RNA <- FeatureScatter(neuron, 
+                               feature1 = "nCount_RNA", 
+                               feature2 = "nFeature_RNA")
 CombinePlots(plots = list(nFeature_RNA, percent.mt))
 ```
 
@@ -149,7 +167,7 @@ neuron <- FindVariableFeatures(neuron,
 top10 <- head(VariableFeatures(neuron), 10)
 top10
 ```
->Q6. Do these genes have brain-related functions?
+>Q6. Select one of these genes and investigate what it does and if it has any brain-related function? _Hint: Use NCBI_
 
 Now let's visualize  all the genes, indicating which are the most variable ones and labeling the 10 genes that we selected:
 
@@ -243,8 +261,11 @@ datatable(top5)
 
 # Visualization
 DoHeatmap(neuron, top5$gene)
+
 VlnPlot(neuron, top5$gene[seq(1,60,by=5)])
+
 DotPlot(neuron, features = top5$gene[seq(1,60,by=5)])
+
 FeaturePlot(neuron, features = top5$gene[seq(1,60,by=5)], reduction = REDUCTION)
 ```
 
