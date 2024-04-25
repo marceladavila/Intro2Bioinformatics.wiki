@@ -129,19 +129,35 @@ Once the analysis finishes
 
 ## Multiple alignments - Origin of HIV
 
-Program: [ClustalO](http://www.ebi.ac.uk/Tools/msa/clustalo/), the web interface of a multiple sequence alignment program
-Data: [env_prot.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/env_prot.fa) - file with 13 different protein sequences from isolates of HIV1, HIV2, chimpanzee (SIVCZ) and macaque monkey (SIVM1 and SIVML)
+* Program: [Clustal Omega](https://www.ebi.ac.uk/jdispatcher/msa/clustalo), the web interface of a multiple sequence alignment program
+* Data: [env_prot.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/env_prot.fa) - file with 13 different protein sequences from isolates of HIV1, HIV2, chimpanzee (SIVCZ) and macaque monkey (SIVM1 and SIVML)
 
-* Go to ClustalO
-* Upload the proteins file
+* Go to the Clustal Omega webpage
+* Upload the proteins file (or paste the sequences)
 * Select ``protein`` as format
 * Run with default parameters
 
+
+
 Once you have the results
-* Click on ``Show colors``
-   * It is easier to spot differences/similarities at the sequence level
-* Select ``Guide Tree``
-   * You will see the phylogenetic tree (evolutionary order) of your sequences
+* Note the order of the sequences
+
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/clustal_alignment_2024.png)
+</details>
+
+
+* Select ``Phylogenetic Tree``
+   * At the bottom of the page you will see the phylogenetic tree (evolutionary order) of your sequences
+   * Toggle between ``Radial`` and not
+
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/clustal_phylogenetic_tree_2024.png)
+![](https://github.com/marceladavila/img/blob/main/clustal_radial_phylogenetic_tree_2024.png)
+</details>
+
 
 >Q6. What does this tree tell us about the phylogenetic relationship of HIV-1, HIV-2 and SIV?
 
