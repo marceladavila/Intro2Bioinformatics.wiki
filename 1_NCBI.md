@@ -5,56 +5,83 @@
 
 > Provide answers to questions that are marked with 'Q'.
    
-HIV (Human Immunodeficiency Virus) is a lentivirus (a type of retrovirus), i.e. it has an RNA genome and replicates through a DNA intermediate. Let's investigate more about it.
+***
+
+HIV (Human Immunodeficiency Virus) is a lentivirus (a type of retrovirus), i.e. it has an RNA genome and replicates (copies itself) through a DNA intermediate. 
+
+https://en.wikipedia.org/wiki/Structure_and_genome_of_HIV#/media/File:HIV-genome.png
+
+Let's investigate more about it.
+
+Note: in case some of the webtools are not available, we provide you with the resulting images so you can answer the questions. However try to use your results as much as you can as they can sligtly vary depending on when we generated the results.
 
 ## Information Resources: NCBI
 
 * Go to the [NCBI](https://www.ncbi.nlm.nih.gov/) database
 * Enter ``HIV`` in the search field and see how many hits you get in the different databases
-* Under the ``Genomes`` section, click on the ``Genome`` database
 
->Q1. How many HIV entries do you have?
+<details>
 
-* Click on the ``Human immunodeficiency virus 1 overview``
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_2024.png)`
+</details>
 
->Q2. How big is the HIV genome (how many nucleotides)? 
+>Q1. How many HIV entries do you have in the ``Gene`` database?
 
->Q3. How many proteins in total does the virus produce (or encode)?
+* Now search for ``NC_001802.1`` in the search field 
+  
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_id_2024.png)`
+</details>
+
+>Q2. Why do you get so different results?
+
+* Click on the ``Gene`` database
+
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_gene_a_2024.png)`
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_gene_b_2024.png)`
+</details>
+
+
+>Q3. How big is the HIV genome (how many nucleotides)? How many genes in total?
 
 Let's look into the genomic structure
 
-* In the right panel, under ``Related information``, click on ``Gene``
-   * You will be redirected to the **Gene database**, where you will have information about the HIV genes.
-* Under the ``Location`` column we see where in the genome the genes are located
-   * There is one gene in the reverse strand.
+* Click on the ``gag-pol`` gene 
+   * Under the ``Genomic context`` section
+      * you can see how the genes are distributed across the HIV genome
+      * In dark blue we see the ``gag-pol`` gene
 
->Q4. Which one is it and how can you tell?
+<details>
 
-* The ``gag-pol`` gene is essential for the virus as it:
-   * Aids in the binding of the virus to the plasma membrane
-   * Promotes protein-protein interactions
-   * Recruits viral proteins
-   * Packs genomic RNA 
-   * Generates complementary DNA from viral RNA (reverse transcription)
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_gag-pol_2024.png)`
+</details>
 
-* Click on the ``gag-pol`` gene under the  ``Genomic context`` section
-   * you can see how the genes are distributed across the HIV genome
-   * In red we see the ``gag-pol`` gene. 
 
->Q5. There is a gene that overlaps with ``gag-pol``, which gene is it?
+>Q4. There is a gene that overlaps with ``gag-pol``, which gene is it?
+
 
 Under the ``Genomic regions, transcripts, and products`` section we have a more detailed representation of the genomic context. To simplify the view:
   
-* Within the ``Genes`` panel
-   * Click on the ``Settings`` icon
-   * Tick off ``Show annotated protein features`` 
-   * Click ``Apply``
+* In the viewer:
+   * Within the ``Genes`` panel
+      * Click on the ``Settings`` icon
+      * Tick off ``Show annotated protein features`` 
+      * Click ``Apply``
+
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_genomic_regions_2024.png)`
+</details>
+
 
 In green we have the genes, while in red we have the proteins they encode for. 
 
 * Zoom out all the way, until you see the entire genome
 
->Q6. Which genes have introns? How did you identify them? 
+>Q5. Which genes have introns? How did you identify them? 
 
 Now let's focus on the ``gag-pol`` protein
 
@@ -64,13 +91,15 @@ Now let's focus on the ``gag-pol`` protein
 * Click on ``Gag-Pol [Human immunodeficiency virus 1] (1435 aa protein)``
    * Detailed information about the protein will be displayed
 
-The Gag-Pol protein is composed by different regions, among them the ``p66`` and ``p51`` subunits.
+The Gag-Pol protein is composed by different regions.
 
->Q7. What is their location in the genome? Hint: Read under ``mat_pepetide``
+>Q6. How many regions belong to the ``Reverse transcriptase`` function of this protein? Which are their nucleotid positions. Hint: Read under ``region``
 
->Q8. How are they different?
+<details>
+https://www.ncbi.nlm.nih.gov/protein/NP_057849.4
+</details>
 
->Q9. Are there any 3D structures available for the ``gag-pol`` protein, how many? Hint: Look at the right panel.
+>Q7. Are there any 3D structures available for the ``gag-pol`` protein, how many? Hint: Look at the right panel.
 
 _Note: At the end of the practical we will see in more detail one of these structures_
 
@@ -80,7 +109,12 @@ Let's visualize the functional domains that this protein has.
    * You will be redirected to the **Conserved Domains database** 
    * You will be able to visualize the different parts of the ``gag-pol`` protein
 
->Q10. Which domain is found within the ``p66`` subunit but not in ``p51``? Hint: Make use of the their genomic positions.
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_conserved_domains_2024.png)`
+</details>
+
+>Q8. Which domains are found within the ``Reverse transcriptase`` region of the protein? Hint: Make use of the their genomic positions.
 
 
 ***
