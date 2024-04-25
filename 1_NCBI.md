@@ -58,28 +58,34 @@ In green we have the genes, while in red we have the proteins they encode for.
 
 Now let's focus on the ``gag-pol`` protein
 
-
-
-In the right panel, under ``Related information``, click on ``Protein``. You will be redirected to the **Protein database**. You will get a list of potential hits to the ``gag-pol`` protein. Click on ``Gag-Pol [Human immunodeficiency virus 1] (1435 aa protein)``. Detailed information about the protein will be displayed.
+* In the right panel, under ``Related information``, click on ``Protein``
+   * You will be redirected to the **Protein database**
+   * You will get a list of potential hits to the ``gag-pol`` protein
+* Click on ``Gag-Pol [Human immunodeficiency virus 1] (1435 aa protein)``
+   * Detailed information about the protein will be displayed
 
 The Gag-Pol protein is composed by different regions, among them the ``p66`` and ``p51`` subunits.
 
->Q. What is their location in the genome? Hint: Read under ``mat_pepetide``
+>Q7. What is their location in the genome? Hint: Read under ``mat_pepetide``
 
->Q. How are they different?
+>Q8. How are they different?
 
->Q. Are there any 3D structures available for the ``gag-pol`` protein, how many? Hint: Look at the right panel.
+>Q9. Are there any 3D structures available for the ``gag-pol`` protein, how many? Hint: Look at the right panel.
 
 _Note: At the end of the practical we will see in more detail one of these structures_
 
-Let's visualize the functional domains that this protein has. In the right panel, under ``Related information``, click on ``CDD Search Results``. You will be redirected to the **Conserved Domains database** and you will be able to visualize the different parts of the ``gag-pol`` protein. 
+Let's visualize the functional domains that this protein has. 
 
->Q. Which domain is found within the p66 subunit but not in p51? Hint: Make use of the their genomic positions.
+* In the right panel, under ``Related information``, click on ``CDD Search Results``
+   * You will be redirected to the **Conserved Domains database** 
+   * You will be able to visualize the different parts of the ``gag-pol`` protein
+
+>Q10. Which domain is found within the ``p66`` subunit but not in ``p51``? Hint: Make use of the their genomic positions.
 
 
 ***
 
-### [Next: Sequence bioinformatics](https://github.com/marceladavila/Intro2Bioinformatics/wiki/1_Sequence_bioinformatics/)
+### [Next: Sequence bioinformatics](https://github.com/marceladavila/Intro2Bioinformatics/wiki/2_Sequence_bioinformatics/)
 
 ### [Home: Intro2Bioinformatics](https://github.com/marceladavila/Intro2Bioinformatics/wiki)
 
