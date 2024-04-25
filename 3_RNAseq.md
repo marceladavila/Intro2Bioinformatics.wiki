@@ -9,7 +9,9 @@
 <img src="https://github.com/marceladavila/Intro2Bioinformatics/blob/master/sandfly-fever-13188_0.jpg" width="50%"/><img src="https://github.com/marceladavila/Intro2Bioinformatics/blob/master/article_river_51d0d060163111eb85a7916f38af8834-Figure-1.png" width="50%"/>
 <hr>
 
-Leishmaniasis, is a disease caused by protozoan parasites of the genus Leishmania and spread by the bite of certain types of sandflies. Samples from infected and healthy individuals were sequenced. You can find the article of this study [here](https://academic.oup.com/jid/article-lookup/doi/10.1093/infdis/jiw446). The raw data (``fastq`` files) was downloaded from the [ENA](http://www.ebi.ac.uk/ena) (European Nucleotide Archive) database, under the project ``E-MTAB-4902``. 
+Leishmaniasis, is a disease caused by protozoan parasites of the genus Leishmania and spread by the bite of certain types of sandflies. Samples from infected and healthy individuals were sequenced. You can find the article of this study [here](https://academic.oup.com/jid/article-lookup/doi/10.1093/infdis/jiw446). 
+
+* The raw data (``fastq`` files) was downloaded from the [ENA](http://www.ebi.ac.uk/ena) (European Nucleotide Archive) database, under the project ``E-MTAB-4902``. 
 
 These are the samples used:
 	
@@ -24,7 +26,10 @@ These are the samples used:
 | ERR1523948    | Visceral Leishmaniasis | VL2   |
 | ERR1523949    | Visceral Leishmaniasis | VL3   |
 
-These samples were mapped towards the human genome. Gene counts were generated with ``HTseq`` and stored in ``geneCounts.txt``. Download the file from [here](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/geneCounts.zip) and unzip it.
+* These samples were mapped towards the human genome 
+* Gene counts were generated with ``HTseq`` and stored in ``geneCounts.txt``. 
+
+Download the file from [here](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/geneCounts.zip) and unzip it.
 
 ## Loading packages
 
@@ -262,13 +267,11 @@ EnhancedVolcano(res,                                         # data to plot
                 )
 ```
 
-### Well done! Now you have a general understanding on analyzing RNAseq data
-
 ***
 
-### [Next: scRNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_scRNAseq)
+### [Next: scRNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/4_scRNAseq)
 
-### [Previous: Sequence bioinformatics](https://github.com/marceladavila/Intro2Bioinformatics/wiki/1_Sequence_bioinformatics)
+### [Previous: Sequence bioinformatics](https://github.com/marceladavila/Intro2Bioinformatics/wiki/2_Sequence_bioinformatics)
 
 ### [Home: Intro2Bioinformatics](https://github.com/marceladavila/Intro2Bioinformatics/wiki)
 
