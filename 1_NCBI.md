@@ -4,16 +4,19 @@
 **The purpose of these exercises is to introduce you to the NCBI, one of the most used biomedical and genomic databases.**
 
 > Provide answers to questions that are marked with 'Q'.
+
+Note: in case some of the webtools are not available, we provide you with the resulting images so you can answer the questions. However try to use your results as much as you can as they can sligtly vary depending on when we generated the results.
    
 ***
 
-HIV (Human Immunodeficiency Virus) is a lentivirus (a type of retrovirus), i.e. it has an RNA genome and replicates (copies itself) through a DNA intermediate. 
+<p><a href="https://commons.wikimedia.org/wiki/File:HIV-genome.png#/media/File:HIV-genome.png"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/HIV-genome.png" alt="HIV-genome.png"  width=80%></a>
+<br>
+By Thomas Splettstoesser
 
-https://en.wikipedia.org/wiki/Structure_and_genome_of_HIV#/media/File:HIV-genome.png
+## Biological background
 
-Let's investigate more about it.
+HIV (Human Immunodeficiency Virus) is a lentivirus (a type of retrovirus), i.e. it has an RNA genome and replicates (copies itself) through a DNA intermediate. Its genome and proteins have been the subject of extensive research since the discovery of the virus in 1983. A complete virus particle comprises a viral envelope that encloses two copies of the single-stranded RNA genome and several enzymes. 
 
-Note: in case some of the webtools are not available, we provide you with the resulting images so you can answer the questions. However try to use your results as much as you can as they can sligtly vary depending on when we generated the results.
 
 ## Information Resources: NCBI
 
@@ -22,7 +25,7 @@ Note: in case some of the webtools are not available, we provide you with the re
 
 <details>
 
-![](https://github.com/marceladavila/img/blob/main/ncbi_databases_2024.png)`
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_2024.png)
 </details>
 
 >Q1. How many HIV entries do you have in the ``Gene`` database?
@@ -31,7 +34,7 @@ Note: in case some of the webtools are not available, we provide you with the re
   
 <details>
 
-![](https://github.com/marceladavila/img/blob/main/ncbi_databases_id_2024.png)`
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_id_2024.png)
 </details>
 
 >Q2. Why do you get so different results?
@@ -40,8 +43,8 @@ Note: in case some of the webtools are not available, we provide you with the re
 
 <details>
 
-![](https://github.com/marceladavila/img/blob/main/ncbi_databases_gene_a_2024.png)`
-![](https://github.com/marceladavila/img/blob/main/ncbi_databases_gene_b_2024.png)`
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_gene_a_2024.png)
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_gene_b_2024.png)
 </details>
 
 
@@ -56,7 +59,7 @@ Let's look into the genomic structure
 
 <details>
 
-![](https://github.com/marceladavila/img/blob/main/ncbi_databases_gag-pol_2024.png)`
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_gag-pol_2024.png)
 </details>
 
 
@@ -73,7 +76,7 @@ Under the ``Genomic regions, transcripts, and products`` section we have a more 
 
 <details>
 
-![](https://github.com/marceladavila/img/blob/main/ncbi_databases_genomic_regions_2024.png)`
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_genomic_Regions_2024.png)
 </details>
 
 
@@ -111,7 +114,7 @@ Let's visualize the functional domains that this protein has.
 
 <details>
 
-![](https://github.com/marceladavila/img/blob/main/ncbi_databases_conserved_domains_2024.png)`
+![](https://github.com/marceladavila/img/blob/main/ncbi_databases_conserved_domains_2024.png)
 </details>
 
 >Q8. Which domains are found within the ``Reverse transcriptase`` region of the protein? Hint: Make use of the their genomic positions.
