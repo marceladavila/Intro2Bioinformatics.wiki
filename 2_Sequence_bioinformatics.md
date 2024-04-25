@@ -5,12 +5,11 @@
 
 > Provide answers to questions that are marked with 'Q'.
    
-For many of the following exercises we will make use of programs that are part of the EMBOSS package (The European Molecular Biology Open Source Software Suite). Use any of these EMBOSS Explorer servers:
+For many of the following exercises we will make use of programs that are part of the EMBOSS package (The European Molecular Biology Open Source Software Suite). Use this EMBOSS Explorer server:
 
- * http://bio.biomedicine.gu.se/emboss
- * http://emboss.bioinformatics.nl/
+ * http://emboss.bioinformatics.nl/emboss
 
-If these are not available, look [here](http://emboss.sourceforge.net/servers/#explorer)
+If it is not available, look [here](http://emboss.sourceforge.net/servers/#explorer)
 
 ## Nucleotides to Open Reading Frames (ORF)
 
@@ -19,7 +18,14 @@ If these are not available, look [here](http://emboss.sourceforge.net/servers/#e
 
 Hewe we will visualize all ORFS withing the HIV genome.
 
-* Locate the program in one of the servers and run with default parameters
+* Locate the program
+* Run with default parameters
+
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/plotorf_2024.png)
+</details>
+
 * Compare the positions of the predicted ORFs (green rectangles) to the following proteins
 
 | Protein name | Nucleotide positions according to [NCBI](https://www.ncbi.nlm.nih.gov/gene?LinkName=genome_gene&from_uid=10319) |
@@ -44,6 +50,10 @@ Here we will identify possible peptides (or proteins) from the mRNA of the GAG g
 * Locate the program and run using default parameters
 * The program will create two output files in the same page: ``outfile`` and ``outseq``
 * Look at the amino acid sequences for the first 120 nucleotides in the sixpack ``outfile``
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/sixpack_outfile_2024.png)
+</details>
 
 >Q2. Which of the reading frames is likely to encode a protein? How could you tell?
 
@@ -62,6 +72,12 @@ SLFGNDPSSQ
 ```
 
 * Locate it in the sixpack ``outseq``
+
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/sixpack_outseq_2024.png)
+</details>
+
 
 >Q3. To which ORF does it match? How many other ORFs were predicted from the ``GAG mRNA``?
 
