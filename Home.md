@@ -3,11 +3,11 @@
 Some exercises for the course:
 
 * Genomics and Bioinformatics: 
-     * [Exploring NCBI](https://github.com/marceladavila/Intro2Bioinformatics/wiki/0_NCBI)
-     * [Examining HIV genes and proteins](https://github.com/marceladavila/Intro2Bioinformatics/wiki/1_Sequence_bioinformatics)
+     * [Exploring NCBI](https://github.com/marceladavila/Intro2Bioinformatics/wiki/1_NCBI)
+     * [Examining HIV genes and proteins](https://github.com/marceladavila/Intro2Bioinformatics/wiki/2_Sequence_bioinformatics)
 * Bulk and single cell:
-     * RNAseq: [Visceral leishmaniasis](https://github.com/marceladavila/Intro2Bioinformatics/wiki/2_RNAseq)
-     * snRNAseq: [Mouse brain cells](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_scRNAseq)
+     * RNAseq: [Visceral leishmaniasis](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_RNAseq)
+     * snRNAseq: [Mouse brain cells](https://github.com/marceladavila/Intro2Bioinformatics/wiki/4_scRNAseq)
 
 
 ***
