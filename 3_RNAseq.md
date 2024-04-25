@@ -85,6 +85,19 @@ colnames(counts) <- sampleNames
 head(counts)
 ```
 
+<details>
+
+```
+                Ctrl1 Ctrl2 Ctrl3 Ctrl4 Ctrl5   VL1   VL2   VL3
+ENSG00000000003    19    13    12     9    10     2     5     4
+ENSG00000000419   470   368   273   205   281   398   378   714
+ENSG00000000457   813   816   754   665   837   835   771   687
+ENSG00000000460   213   180   112   110    94   233   225   209
+ENSG00000000938 18215 28421 24508 24414 29163 28888 13267 24022
+ENSG00000000971    26    30    91    57    61    47   121    57
+```
+</details>
+
 And construct the main data object. The ``DESeqDataSetFromMatrix`` function constructs a DESeq2 data set object integrating the counts, the samples description and the experimental design:
  
 ```r
@@ -106,6 +119,12 @@ rld <- rlogTransformation(dds)
 # Ploting PCA
 plotPCA(rld)
 ```
+
+
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/RNAseq_PCA.png)
+</details>
 
 Or we can look at the Euclidean distance:
 
@@ -129,6 +148,11 @@ pheatmap(sampleDistMtx,
          annotation_colors = annotation_colors, 
          col = hmcol)
 ```
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/RNAseq_PCA.png)
+</details>
+
 
 >Q1. Is the clustering consistent with our different groups? 
 
