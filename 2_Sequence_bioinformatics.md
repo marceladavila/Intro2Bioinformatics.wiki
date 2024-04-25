@@ -1,15 +1,26 @@
 ## Master Medical Biometry/Biostatistics, Introduction to Bioinformatics, Medizinische Fakultät Heidelberg
 ***
 
-**The purpose of these exercises is to introduce you to common procedures in bionformatics using webtools.**
+**The purpose of these exercises is to introduce you to common procedures in bionformatics using webtools using HIV as a case study.**
 
-> Provide answers to questions that are marked with 'Q'.
-   
+> Provide answers to questions that are marked with 'Q'
+
+***
+
+## Biological background
+
+[This](https://www.youtube.com/watch?v=RO8MP3wMvqg) is an animation describing in a simple manner the life cycle of the HIV virus and explains how the virus may be battled through inhibition of critical mechanisms.
+
+## Tools   
+
 For many of the following exercises we will make use of programs that are part of the EMBOSS package (The European Molecular Biology Open Source Software Suite). Use this EMBOSS Explorer server:
 
  * http://emboss.bioinformatics.nl/emboss
 
 If it is not available, look [here](http://emboss.sourceforge.net/servers/#explorer)
+
+Note: in case some of the webtools are not available, we provide you with the resulting images so you can answer the questions. However try to use your results as much as you can as they can sligtly vary depending on when we generated the results.
+
 
 ## Nucleotides to Open Reading Frames (ORF)
 
@@ -19,7 +30,7 @@ If it is not available, look [here](http://emboss.sourceforge.net/servers/#explo
 Hewe we will visualize all ORFS withing the HIV genome.
 
 * Locate the program
-* Run with default parameters
+   * Run with default parameters
 
 <details>
 
@@ -48,8 +59,9 @@ Hewe we will visualize all ORFS withing the HIV genome.
 Here we will identify possible peptides (or proteins) from the mRNA of the GAG gene.
 
 * Locate the program and run using default parameters
-* The program will create two output files in the same page: ``outfile`` and ``outseq``
-* Look at the amino acid sequences for the first 120 nucleotides in the sixpack ``outfile``
+   * The program will create two output files in the same page: ``outfile`` and ``outseq``
+   * Look at the amino acid sequences for the first 120 nucleotides in the sixpack ``outfile``
+
 <details>
 
 ![](https://github.com/marceladavila/img/blob/main/sixpack_outfile_2024.png)
@@ -133,9 +145,9 @@ Once the analysis finishes
 * Data: [env_prot.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/env_prot.fa) - file with 13 different protein sequences from isolates of HIV1, HIV2, chimpanzee (SIVCZ) and macaque monkey (SIVM1 and SIVML)
 
 * Go to the Clustal Omega webpage
-* Upload the proteins file (or paste the sequences)
-* Select ``protein`` as format
-* Run with default parameters
+   * Upload the proteins file (or paste the sequences)
+   * Select ``protein`` as format
+   * Run with default parameters
 
 
 
@@ -165,24 +177,45 @@ Once you have the results
 
 A number of drugs against HIV have been developed. One example is AZT which acts as an inhibitor to the reverse transcriptase (RT) encoded by the HIV genome. AZT binds to the active site of the RT and as a result blocks its polymerase activity. However, the mutation frequency of the HIV genome is very high, and resistance to AZT develops easily. This typically occurs by changing amino acids close to the active site so that the affinity for AZT is reduced.
 
-Program: [ClustalO](http://www.ebi.ac.uk/Tools/msa/clustalo/), the web interface of a multiple sequence alignment program
-Data: [rt_isolates.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/rt_isolates.fa) - file contains amino acid sequences of the RT from AZT resistant as well as sensitive strains
+* Program: [ClustalO](http://www.ebi.ac.uk/Tools/msa/clustalo/), the web interface of a multiple sequence alignment program
+* Data: [rt_isolates.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/rt_isolates.fa) - file contains amino acid sequences of the RT from AZT resistant as well as sensitive strains
 
 * Make a multiple alignment of the RT isolates
-* Examine closely the alignment
-   * You should be able to identify two aminoacid positions that have been mutated in all the AZT resistant strains but not in the sensitive strain
-   * These mutations are responsible of their resistance to the drug
+   * Go to the ``Tool output`` tab
+   * There are 2 mutations that are responsible for the resistance to the treatment
 
->Q7. What are these positions and what are the amino acid changes?
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/clustal_alignment_resistant_2024.png)
+</details>
+
+
+>Q7. What are these positions and what are the amino acid changes? Hint: Find two positions that have been mutated in all the AZT resistant strains but not in the sensitive strain.
+   
 
 ## HIV-1 RT structure
 
-[This](https://www.youtube.com/watch?v=RO8MP3wMvqg) is an animation describing in a simple manner the life cycle of the HIV virus and explains how the virus may be battled through inhibition of critical mechanisms. Focusing on the Reverse Transcriptase (RT), let's identify the key elements that are targeted to generate treatments for an HIV infection and understand how the HIV virus responds by creating resistance to these drugs.
+As a reminder here are the main treatment actions that are taken against HIV:
 
-Program: [iCN3D](https://www.ncbi.nlm.nih.gov/Structure/icn3d/full.html) - Web-based 3D Structure Viewer
-Data: [1RTD](https://www.ncbi.nlm.nih.gov/Structure/pdb/1RTD) - X-ray crystallography structure of HIV-1 RT in complex with DNA
+|Treatment| Visualization |
+|--|--|
+|Blockage of the entry to the host cell by fusion inhibitors|<img src="https://github.com/marceladavila/img/blob/main/HIV_treatment_a_2024.png" width=30%>|
+|Inhibition of reverse transcriptase by nulceoside inhibitors|<img src="https://github.com/marceladavila/img/blob/main/HIV_treatment_b_2024.png" width=30%>|
+|Inhibition of reverse transcriptase by non-nucleoside inhibitors|<img src="https://github.com/marceladavila/img/blob/main/HIV_treatment_c_2024.png" width=30%>|
+|Block of the integrase|<img src="https://github.com/marceladavila/img/blob/main/HIV_treatment_d_2024.png" width=30%>|
+|Inhibition of the protease|<img src="https://github.com/marceladavila/img/blob/main/HIV_treatment_e_2024.png" width=30%>|
+
+
+
+
+Focusing on the Reverse Transcriptase (RT), let's identify the key elements that are targeted to generate treatments against an HIV infection and understand how the HIV virus responds by creating resistance to these drugs.
+
+* Program: [iCN3D](https://www.ncbi.nlm.nih.gov/Structure/icn3d/full.html) - Web-based 3D Structure Viewer
+* Data: [1RTD](https://www.ncbi.nlm.nih.gov/Structure/pdb/1RTD) - X-ray crystallography structure of HIV-1 RT in complex with DNA
 
 If you have time:
+
+<details>
 
 * Open the structure link in a separate window
    * This will take you to the ``Structure database`` at NCBI
@@ -285,19 +318,22 @@ Click on ``Save Selection to Defined Sets``. Under the ``Select sets`` window, s
 Style -> Protein -> Sphere
 Color -> Unicolor -> Gray
 ```
+</details>
 
+If you are short in time:
+
+<details>
 
 * Open the [modified structure](https://structure.ncbi.nlm.nih.gov/icn3d/share.html?HFMixRxwjFNiR8vz5) in a separate window
-* Rotate the figure until you see the hand and the key elements (aspartates, tyrosine, magnesium ions) as in the figure
+</details>
+
+* Rotate the figure until you see the hand and the key elements (aspartates, tyrosine, magnesium ions) as in this figure
+
+<img src="https://github.com/bcfgothenburg/VT18/blob/master/rt3.PNG" width="30%">
 
 
-***
-<img src="https://github.com/bcfgothenburg/VT18/blob/master/rt3.PNG" width="30%">.
-***
 
-
-
-In a previous exercise, you aligned RT sequences from AZT resistant strains using ClustalO. You identified two residues that are mutated in all three AZT resistant isolates. 
+In a previous exercise, you aligned RT sequences from AZT resistant strains using Clustal Omega. You then identified two residues that are mutated in all three AZT resistant isolates. 
 
 * Highlight these positions in the structure
 
@@ -305,10 +341,10 @@ In a previous exercise, you aligned RT sequences from AZT resistant strains usin
 Select -> Advanced
 ```
 
-* In the new window fill in with the following values:
+* In the new window fill in with the following values (X and Y are the positions of the mutations):
 
 ```
-Select: .A:[the position of the residues as X,Y]
+Select: .A:X,Y
 Name:   mutations 
 ```
 
@@ -323,7 +359,7 @@ Color -> Unicolor -> A color of your choosing
 
 
 
->Q. How could these mutations interfere in the treatment of HIV?
+>Q8. How could these mutations interfere in the treatment of HIV?
 
 
 
