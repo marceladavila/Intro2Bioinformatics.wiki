@@ -86,24 +86,44 @@ SLFGNDPSSQ
 Acquired Immune Deficiency Syndrome (AIDS) is caused by two closely related variants of Human Immunodeficiency Virus one (HIV-1) and Human Immunodeficiency Virus two (HIV-2). HIV-1 is responsible for the global pandemic, while HIV-2 has, until recently, been restricted to West Africa and appears to be less virulent in its effects. Viruses related to HIV have been found in many species of non-human primates (monkeys, apes, ...) and have been named Simian Immunodeficiency Virus, SIV.
 
 
-Program: [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - Identifies homologous sequences (nucleotides, aminoacids) from a query sequence (nucleotide, aminoacid)
-Data: [rev_prot.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/rev_prot.fa) - this is the reverse transcriptase protein in HIV
+* Program: [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) - Identifies homologous sequences (nucleotides, aminoacids) from a query sequence (nucleotide, aminoacid)
+* Data: [rev_prot.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/rev_prot.fa) - this is the reverse transcriptase protein in HIV
 
 Here we will identify similar proteins to the HIV reverse transcriptase in other organisms.
 
 
-* Go to NCBI and locate BLAST
+* Go to the BLAST webpage
+   * Select the correct "flavor" of BLAST
    * Use the reverse transcriptase protein as query
-   * Select ``Swissprot`` as database 
-   * Click Run
+   * Select ``UniProtKB/Swiss-Prot`` as database 
+   * Click ``BLAST``
  
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/blast_submit_2024.png)
+</details>
+
+
 Once the analysis finishes 
 * Go to the ``Graphic summary`` tab
    * There you can see the different hits found and their corresponding alignment score
 
+
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/blast_graphic_2024.png)
+</details>
+
+
 >Q4. What is the lowest e-value? What is the description of the protein?
 
 * Go to the ``Taxonomy`` tab
+
+<details>
+
+![](https://github.com/marceladavila/img/blob/main/blast_taxonomy_2024.png)
+</details>
+
 
 >Q5. Are you able to find REV proteins from human (HIV-2) and monkey (SIV)?
 
