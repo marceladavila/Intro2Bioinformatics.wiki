@@ -276,7 +276,7 @@ FeaturePlot(neuron, features = top5$gene[seq(1,60,by=5)], reduction = REDUCTION)
 ### Well done! Now you have a general understanding on analyzing scRNseq data
 ***
 
-### [Previous: RNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/2_RNAseq)
+### [Previous: RNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_RNAseq)
 
 ### [Home: Intro2Bioinformatics](https://github.com/marceladavila/Intro2Bioinformatics/wiki)
 
