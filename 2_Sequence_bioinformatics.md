@@ -127,7 +127,7 @@ Once the analysis finishes
 </details>
 
 
->Q4. What is the lowest e-value? What is the description of the protein?
+>Q4. What is the lowest alignment score? What is the description of the protein?
 
 * Go to the ``Taxonomy`` tab
 
