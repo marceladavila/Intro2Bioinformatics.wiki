@@ -13,15 +13,9 @@
 
 ## Tools   
 
-For many of the following exercises we will make use of programs that are part of the EMBOSS package (The European Molecular Biology Open Source Software Suite). Use this EMBOSS Explorer server:
+For many of the following exercises we will make use of programs that are part of the EMBOSS package (The European Molecular Biology Open Source Software Suite). 
 
- * http://emboss.bioinformatics.nl/emboss
-
-If it is not available, look [here](http://emboss.sourceforge.net/servers/#explorer)
-
-Note: in case some of the webtools are not available, we provide you with the resulting images so you can answer the questions. However try to use your results as much as you can as they can sligtly vary depending on when we generated the results.
-
-
+<!--
 ## Nucleotides to Open Reading Frames (ORF)
 
 * Program: ``plotorf`` - From a nucleotide sequence, it identifies open reading frames that start with a start codon and shows them graphically
@@ -50,10 +44,11 @@ Hewe we will visualize all ORFS withing the HIV genome.
 
 
 >Q1. Which protein is transcribed form the reverse strand? 
+-->
 
 ## Translation of nucleotide sequences
 
-* Program: ``sixpack`` - It translates a nucleotide sequence into its six possible reading frames
+* Program: [``sixpack``](https://www.ebi.ac.uk/jdispatcher/st/emboss_sixpack) - It translates a nucleotide sequence into its six possible reading frames
 * Data: [gag_mrna.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/gag_mrna.fa) - mRNA of the GAG gene
 
 Here we will identify possible peptides (or proteins) from the mRNA of the GAG gene.
@@ -67,7 +62,7 @@ Here we will identify possible peptides (or proteins) from the mRNA of the GAG g
 ![](https://github.com/marceladavila/img/blob/main/sixpack_outfile_2024.png)
 </details>
 
->Q2. Which of the reading frames is likely to encode a protein? How could you tell?
+>Q1. Which of the reading frames is likely to encode a protein? How could you tell?
 
 This is the ``GAG protein``:
 
@@ -91,7 +86,7 @@ SLFGNDPSSQ
 </details>
 
 
->Q3. To which ORF does it match? How many other ORFs were predicted from the ``GAG mRNA``?
+>Q2. To which ORF does it match? How many other ORFs were predicted from the ``GAG mRNA``?
 
 ## BLAST and homologues to HIV proteins
 
@@ -127,7 +122,7 @@ Once the analysis finishes
 </details>
 
 
->Q4. What is the lowest alignment score? What is the description of the protein?
+>Q3. What is the lowest alignment score? What is the description of the protein?
 
 * Go to the ``Taxonomy`` tab
 
@@ -137,7 +132,7 @@ Once the analysis finishes
 </details>
 
 
->Q5. Are you able to find REV proteins from human (HIV-2) and monkey (SIV)?
+>Q4. Are you able to find REV proteins from human (HIV-2) and monkey (SIV)?
 
 ## Multiple alignments - Origin of HIV
 
@@ -171,7 +166,7 @@ Once you have the results
 </details>
 
 
->Q6. What does this tree tell us about the phylogenetic relationship of HIV-1, HIV-2 and SIV?
+>Q5. What does this tree tell us about the phylogenetic relationship of HIV-1, HIV-2 and SIV?
 
 ## Multiple alignments - HIV drug resistance
 
@@ -190,7 +185,7 @@ A number of drugs against HIV have been developed. One example is AZT which acts
 </details>
 
 
->Q7. What are these positions and what are the amino acid changes? Hint: Find two positions that have been mutated in all the AZT resistant strains but not in the sensitive strain.
+>Q6. What are these positions and what are the amino acid changes? Hint: Find two positions that have been mutated in all the AZT resistant strains but not in the sensitive strain.
    
 
 ## HIV-1 RT structure
@@ -359,7 +354,7 @@ Color -> Unicolor -> A color of your choosing
 
 
 
->Q8. How could these mutations interfere in the treatment of HIV?
+>Q7. How could these mutations interfere in the treatment of HIV?
 
 
 
