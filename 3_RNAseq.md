@@ -121,11 +121,6 @@ plotPCA(rld)
 ```
 
 
-<details>
-
-![](https://github.com/marceladavila/img/blob/main/RNAseq_PCA.png)
-</details>
-
 Or we can look at the Euclidean distance:
 
 ```r
@@ -148,10 +143,6 @@ pheatmap(sampleDistMtx,
          annotation_colors = annotation_colors, 
          col = hmcol)
 ```
-<details>
-
-![](https://github.com/marceladavila/img/blob/main/RNAseq_PCA.png)
-</details>
 
 
 >Q1. Is the clustering consistent with our different groups? 
