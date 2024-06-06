@@ -135,8 +135,6 @@ colnames(sampleDistMtx) <- sampleNames
 hmcol = colorRampPalette( rev(brewer.pal(9, "ADD_HERE_YOUR_COLOR")) )(100)
 
 pheatmap(sampleDistMtx, 
-         cluster_rows      = sampleDist, 
-         cluster_cols      = sampleDist, 
          main              = "Sample distances", 
          fontsize_row      = 12, 
          annotation_col    = annotation_col, 
