@@ -54,7 +54,7 @@ Hewe we will visualize all ORFS withing the HIV genome.
 Here we will identify possible peptides (or proteins) from the mRNA of the GAG gene.
 
 * Locate the program and run using default parameters
-   * The program will create two output files in the same page: ``outfile`` and ``outseq``
+   * The program will create two output files in the same page: ``outfile`` and ``outseq`` or ``tool output``
    * Look at the amino acid sequences for the first 120 nucleotides in the sixpack ``outfile``
 
 <details>
@@ -78,7 +78,7 @@ HQMKDCTERQANFLGKIWPSYKGRPGNFLQSRPEPTAPPEESFRSGVETTTPPQKQEPIDKELYPLTSLR
 SLFGNDPSSQ
 ```
 
-* Locate it in the sixpack ``outseq``
+* Locate it in the sixpack ``outseq`` or ``tool output``
 
 <details>
 
