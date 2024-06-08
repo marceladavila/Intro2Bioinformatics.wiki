@@ -41,8 +41,11 @@ Session -> Set Working Directory -> Choose directory
 Load the following libraries:
 
 ```r
+# install.packages('Seurat')
 library(Seurat)
+# install.packages("tidyverse")
 library(dplyr)
+# install.packages('DT')
 library(DT)
 ```
 
