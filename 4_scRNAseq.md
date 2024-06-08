@@ -85,7 +85,8 @@ summary(neuron[["percent.mt"]])
 
 >Q3. What is the maximum percentage of mitochondrial content? 
 
-In the code above, replace ``percent.mt`` with ``nFeature_RNA`` (this indicates the number of genes quantified per cell) and rerun.
+In the ``summary(neuron[["percent.mt"]])`` code above, replace ``percent.mt`` with ``nFeature_RNA`` (this indicates the number of genes quantified per cell) and rerun that line.
+
 
 >Q4.How many more genes are expressed between the cell with less genes and the cell with most genes? 
 
@@ -169,7 +170,6 @@ neuron <- FindVariableFeatures(neuron,
 top10 <- head(VariableFeatures(neuron), 10)
 top10
 ```
->Q6. Select one of these genes and investigate what it does and if it has any brain-related function? _Hint: Use NCBI_
 
 Now let's visualize  all the genes, indicating which are the most variable ones and labeling the 10 genes that we selected:
 
@@ -232,7 +232,7 @@ tsne <- DimPlot(neuron, reduction = "tsne")
 CombinePlots(plots = list(pca,umap,tsne))
 ```
 
->Q7. What is your favorite visualization?
+>Q6. What is your favorite visualization?
 
 ## Differential expression
 
@@ -251,7 +251,7 @@ head(neuron.markers)
 table(neuron.markers$cluster)
 ```
 
->Q8. Which is the cluster with the least amount of marker genes?
+>Q7. Which is the cluster with the least amount of marker genes?
 
 Let's select the first 5 markers for each cluster and visualize them. Replace ``REDUCTION`` with ``pca``, ``tsne`` or ``umap``, depending on which visualization you want to display:
 
@@ -271,7 +271,7 @@ DotPlot(neuron, features = top5$gene[seq(1,60,by=5)])
 FeaturePlot(neuron, features = top5$gene[seq(1,60,by=5)], reduction = REDUCTION)
 ```
 
->Q9. Do the selected markers differentiate between the clusters?
+>Q8. Do the selected markers differentiate between the clusters?
 
 ### Well done! Now you have a general understanding on analyzing scRNseq data
 ***
