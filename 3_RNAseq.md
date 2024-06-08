@@ -46,12 +46,26 @@ This is a copy/paste tutorial so we can focus on the interpretation of the resul
 Load the following libraries:
 
 ```r
+# if (!require("BiocManager", quietly = TRUE))
+#    install.packages("BiocManager")
+# BiocManager::install("DESeq2")
 library(DESeq2)
-library(pheatmap)
-library(RColorBrewer)
-library(DT)
-library(kableExtra)
+
+# BiocManager::install("EnhancedVolcano")
 library(EnhancedVolcano)
+
+# install.package("pheatmap")
+library(pheatmap)
+
+# install.packages("RColorBrewer")
+library(RColorBrewer)
+
+# install.packages('DT')
+library(DT)
+
+# install.packages("kableExtra")
+library(kableExtra)
+
 ```
 Let's define the metadata for our samples, this will set the colors to be displayed in our graphs and define the grouping for the analysis:
 
