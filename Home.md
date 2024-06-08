@@ -9,5 +9,5 @@ Some exercises for the course:
      * RNAseq: [Visceral leishmaniasis](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_RNAseq)
      * snRNAseq: [Mouse brain cells](https://github.com/marceladavila/Intro2Bioinformatics/wiki/4_scRNAseq)
 
-
+Some other practicals at [BDC](https://github.com/bcfgothenburg)
 ***
