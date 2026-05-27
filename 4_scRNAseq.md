@@ -58,7 +58,7 @@ str(neuron.data)
 ```
 >Q1. How many cells and genes are we working with? 
 
-Now we create a ``Seurat object`` where counts and all metadata will be stored. While creating the object, we can start doing some filtering, for instance, we can remove genes that are lowly expressed (``min.cells``) and cells that have too little amount of genes (``min,.features``): 
+Now we create a ``Seurat object`` where counts and all metadata will be stored. While creating the object, we can start doing some filtering, for instance, we can remove genes that are lowly expressed (``min.cells``) and cells that have too little amount of genes (``min.features``): 
 
 ```r
 # Creating the seurat object, you can use different thresholds for the 
