@@ -192,7 +192,7 @@ neuron <- ScaleData(neuron)
 neuron <- RunPCA(neuron)
 #str(neuron)
 
-# ploting different PCs: top 3 and bottom 3
+# plotting different PCs: top 4 and bottom 4
 p1<-DimPlot(neuron, dims = c(1,2), reduction = "pca")
 p2<-DimPlot(neuron, dims = c(2,3), reduction = "pca")
 p3<-DimPlot(neuron, dims = c(3,4), reduction = "pca")
