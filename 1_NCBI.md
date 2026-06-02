@@ -5,7 +5,7 @@
 
 > Provide answers to questions that are marked with 'Q'.
 
-Note: in case some of the webtools are not available, we provide you with the resulting images so you can answer the questions. However try to use your results as much as you can as they can sligtly vary depending on when we generated the results.
+Note: in case some of the webtools are not available, we provide you with the resulting images so you can answer the questions. However try to use your results as much as you can as they can slightly vary depending on when we generated the results.
    
 ***
 
@@ -96,7 +96,7 @@ Now let's focus on the ``gag-pol`` protein
 
 The Gag-Pol protein is composed by different regions.
 
->Q6. How many regions belong to the ``Reverse transcriptase`` function of this protein? Which are their nucleotid positions. Hint: Read under ``region``
+>Q6. How many regions belong to the ``Reverse transcriptase`` function of this protein? Which are their nucleotide positions. Hint: Read under ``region``
 
 <details>
 https://www.ncbi.nlm.nih.gov/protein/NP_057849.4
