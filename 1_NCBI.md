@@ -15,7 +15,7 @@ By Thomas Splettstoesser
 
 ## Biological background
 
-HIV (Human Immunodeficiency Virus) is a lentivirus (a type of retrovirus), i.e. it has an RNA genome and replicates (copies itself) through a DNA intermediate. Its genome and proteins have been the subject of extensive research since the discovery of the virus in 1983. A complete virus particle comprises a viral envelope that encloses two copies of the single-stranded RNA genome and several enzymes. 
+HIV (Human Immunodeficiency Virus) is a lentivirus (a type of retrovirus), i.e. it has a RNA genome and replicates (copies itself) through a DNA intermediate. Its genome and proteins have been the subject of extensive research since the discovery of the virus in 1983. A complete virus particle comprises a viral envelope that encloses two copies of the single-stranded RNA genome and several enzymes. 
 
 
 ## Information Resources: NCBI
