@@ -54,8 +54,7 @@ Hewe we will visualize all ORFS withing the HIV genome.
 Here we will identify possible peptides (or proteins) from the mRNA of the GAG gene.
 
 * Locate the program and run using default parameters
-   * The program will create two output files in the same page: ``outfile`` and ``outseq`` or ``tool output``
-   * Look at the amino acid sequences for the first 120 nucleotides in the sixpack ``outfile``
+   * Look at the amino acid sequences for the first 120 nucleotides in the ``Tool output`` tab.
 
 <details>
 
@@ -78,7 +77,7 @@ HQMKDCTERQANFLGKIWPSYKGRPGNFLQSRPEPTAPPEESFRSGVETTTPPQKQEPIDKELYPLTSLR
 SLFGNDPSSQ
 ```
 
-* Locate it in the sixpack ``outseq`` or ``tool output``
+* Locate it in the ``Result Summary``tab.
 
 <details>
 
@@ -172,7 +171,7 @@ Once you have the results
 
 A number of drugs against HIV have been developed. One example is AZT which acts as an inhibitor to the reverse transcriptase (RT) encoded by the HIV genome. AZT binds to the active site of the RT and as a result blocks its polymerase activity. However, the mutation frequency of the HIV genome is very high, and resistance to AZT develops easily. This typically occurs by changing amino acids close to the active site so that the affinity for AZT is reduced.
 
-* Program: [ClustalO](http://www.ebi.ac.uk/Tools/msa/clustalo/), the web interface of a multiple sequence alignment program
+* Program: [Clustal Omega](http://www.ebi.ac.uk/Tools/msa/clustalo/), the web interface of a multiple sequence alignment program
 * Data: [rt_isolates.fa](https://github.com/marceladavila/Intro2Bioinformatics/blob/master/rt_isolates.fa) - file contains amino acid sequences of the RT from AZT resistant as well as sensitive strains
 
 * Make a multiple alignment of the RT isolates
