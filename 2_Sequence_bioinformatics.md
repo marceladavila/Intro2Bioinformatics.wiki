@@ -194,7 +194,7 @@ As a reminder here are the main treatment actions that are taken against HIV:
 |Treatment| Visualization |
 |--|--|
 |Blockage of the entry to the host cell by fusion inhibitors|<img src="https://github.com/marceladavila/img/blob/main/HIV_treatment_a_2024.png" width=30%>|
-|Inhibition of reverse transcriptase by nulceoside inhibitors|<img src="https://github.com/marceladavila/img/blob/main/HIV_treatment_b_2024.png" width=30%>|
+|Inhibition of reverse transcriptase by nucleoside inhibitors|<img src="https://github.com/marceladavila/img/blob/main/HIV_treatment_b_2024.png" width=30%>|
 |Inhibition of reverse transcriptase by non-nucleoside inhibitors|<img src="https://github.com/marceladavila/img/blob/main/HIV_treatment_c_2024.png" width=30%>|
 |Block of the integrase|<img src="https://github.com/marceladavila/img/blob/main/HIV_treatment_d_2024.png" width=30%>|
 |Inhibition of the protease|<img src="https://github.com/marceladavila/img/blob/main/HIV_treatment_e_2024.png" width=30%>|
@@ -204,7 +204,7 @@ As a reminder here are the main treatment actions that are taken against HIV:
 
 Focusing on the Reverse Transcriptase (RT), let's identify the key elements that are targeted to generate treatments against an HIV infection and understand how the HIV virus responds by creating resistance to these drugs.
 
-* Program: [iCN3D](https://www.ncbi.nlm.nih.gov/Structure/icn3d/full.html) - Web-based 3D Structure Viewer
+* Program: [iCn3D](https://www.ncbi.nlm.nih.gov/Structure/icn3d/full.html) - Web-based 3D Structure Viewer
 * Data: [1RTD](https://www.ncbi.nlm.nih.gov/Structure/pdb/1RTD) - X-ray crystallography structure of HIV-1 RT in complex with DNA
 
 If you have time:
@@ -214,7 +214,7 @@ If you have time:
 * Open the structure link in a separate window
    * This will take you to the ``Structure database`` at NCBI
    * Focus on the ``Molecular Graphic`` window
-   * Click on ``full feature 3D viewer``
+   * Click on ``full-featured 3D viewer``
 
 Under ``Sequences and Annotations``, you will see all the different molecules of ``1RTD``:
 
@@ -231,87 +231,70 @@ And some chemicals:
 
 Look at the structure from different angles by draging the mouse while pressing its left button.
 
-Let's clean the structure. Select ``1RTD_A`` in the right panel and click on:
+Let's clean the structure. Select ``1RTD_A`` in the right panel and click (in the menu bar at the top of the page) on:
 
-```
-Style -> Proteins -> Hide
-```
+> Style -> Proteins -> Hide
 
 Do the same with ``1RTD_B``. You now can easily see the DNA-RNA complex together with the MG and T molecules.
 
 Let's put back chainA. Select ``1RTD_A`` and then:
 
-```
-Style -> Protein -> Ribbon
-```
+> Style -> Protein -> Ribbon
 
 You can see how the DNA-RNA complex is sitting along the protein guiding it to incorporate the thyamine (T). Let's focus on the "hand". Select ``1RTD_A`` from the ``Sequences and Annotations`` window, then click on:
 
-```
-Style -> Protein -> Hide
-```
+> Style -> Protein -> Hide
 
 To highlight the "hand":
 
-```
-Select -> Advanced
-```
+> Select -> Advanced
 
 In the new window fill in with the following values:
 
-```
-Select: .A:1-324
-Name:   polymerase 
-```
+> Select: .A:1-324
+
+> Name:   polymerase 
 
 Click on ``Save Selection to Defined Sets``. To view our defined sets, click ``Select -> Defined Sets``, a new window will appear with all the different molecules. Scroll down and select ``polymerase``, then:
 
-```
-Style -> Protein -> Ribbon
-Color -> Unicolor -> Red
-```
+> Style -> Protein -> Ribbon
+
+> Color -> Unicolor -> Red
 
 To highlight the "Thumb", under the ``Select -> Advanced``, create a new selection:
 
-```
-Select: .A:245-324
-Name:   thumb
-```
+> Select: .A:245-324
+
+> Name:   thumb
 
 Click on ``Save Selection to Defined Sets``. Under the ``Select sets`` window, select ``thumb`` and then:
 
-```
-Color -> Unicolor -> Yellow
-```
-
+> Color -> Unicolor -> Yellow
 
 Let's add some catalytical aspartates, that are critical for the polymerase function. Under the ``Select -> Advanced``, create a new selection:
 
-```
-Select: .A:110,185,186
-Name:   aspartates
-```
+> Select: .A:110,185,186
+
+> Name:   aspartates
 
 Click on ``Save Selection to Defined Sets``. Under the ``Select sets`` window, select ``aspartates`` and then:
 
-```
-Style -> Protein -> Sphere
-Color -> Unicolor -> Cyan
-```
+> Style -> Protein -> Sphere
+
+> Color -> Unicolor -> Cyan
 
 And finally, a key tyrosine that stabilizes the template-primer with a hydrogen bond. Under the ``Select -> Advanced``, create a new selection:
 
-```
-Select: .A:183
-Name:   tyrosine
-```
+> Select: .A:183
+
+> Name:   tyrosine
 
 Click on ``Save Selection to Defined Sets``. Under the ``Select sets`` window, select ``tyrosine`` and then:
 
-```
-Style -> Protein -> Sphere
-Color -> Unicolor -> Gray
-```
+> Style -> Protein -> Sphere
+
+> Color -> Unicolor -> Gray
+
 </details>
 
 If you are short in time:
@@ -331,24 +314,20 @@ In a previous exercise, you aligned RT sequences from AZT resistant strains usin
 
 * Highlight these positions in the structure
 
-```
-Select -> Advanced
-```
+> Select -> Advanced
 
 * In the new window fill in with the following values (X and Y are the positions of the mutations):
 
-```
-Select: .A:X,Y
-Name:   mutations 
-```
+> Select: .A:X,Y
+
+> Name:   mutations
 
 * Click on ``Save Selection to Defined Sets``
 * Under the ``Select sets`` window, select ``mutations`` and then:
 
-```
-Style -> Protein -> Sphere
-Color -> Unicolor -> A color of your choosing
-```
+> Style -> Protein -> Sphere
+
+> Color -> Unicolor -> A color of your choosing
 
 
 
@@ -359,7 +338,7 @@ Color -> Unicolor -> A color of your choosing
 
 ***
 
-### [Next: RNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/2_RNAseq)
+### [Next: RNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_RNAseq)
 
 ### [Home: Intro2Bioinformatics](https://github.com/marceladavila/Intro2Bioinformatics/wiki)
 
