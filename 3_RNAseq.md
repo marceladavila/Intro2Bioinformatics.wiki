@@ -9,9 +9,9 @@
 <img src="https://github.com/marceladavila/Intro2Bioinformatics/blob/master/sandfly-fever-13188_0.jpg" width="50%"/><img src="https://github.com/marceladavila/Intro2Bioinformatics/blob/master/article_river_51d0d060163111eb85a7916f38af8834-Figure-1.png" width="50%"/>
 <hr>
 
-Leishmaniasis, is a disease caused by protozoan parasites of the genus Leishmania and spread by the bite of certain types of sandflies. Samples from infected and healthy individuals were sequenced. You can find the article of this study [here](https://academic.oup.com/jid/article-lookup/doi/10.1093/infdis/jiw446). 
+Leishmaniasis is a disease caused by protozoan parasites of the genus Leishmania and spread by the bite of certain types of sandflies. Samples from infected and healthy individuals were sequenced. You can find the article of this study [here](https://academic.oup.com/jid/article-lookup/doi/10.1093/infdis/jiw446). 
 
-* The raw data (``fastq`` files) was downloaded from the [ENA](http://www.ebi.ac.uk/ena) (European Nucleotide Archive) database, under the project ``E-MTAB-4902``. 
+* The raw data (``fastq`` files) was downloaded from the [ENA](http://www.ebi.ac.uk/ena) (European Nucleotide Archive) database, under the study ``ERP016409``. 
 
 These are the samples used:
 	
@@ -33,9 +33,9 @@ Download the file from [here](https://github.com/marceladavila/Intro2Bioinformat
 
 ## Loading packages
 
-There are many software packages for this, such as [DESeq2](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) and [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html). For today´s exercise we will use DESeq2,  an R package that estimates variance-mean dependence in count data from high-throughput sequencing assays and tests for differential expression based on a model using the negative binomial distribution. DESeq2 uses the raw read counts per gene as input.
+There are many software packages for this, such as [DESeq2](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) and [edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html). For today's exercise we will use DESeq2,  an R package that estimates variance-mean dependence in count data from high-throughput sequencing assays and tests for differential expression based on a model using the negative binomial distribution. DESeq2 uses the raw read counts per gene as input.
 
-Start ``R`` in your local computer.
+Start ``R/RStudio`` in your local computer.
 
 Select your working directory (where you have the ``geneCounts.txt`` file) by clicking: 
 
