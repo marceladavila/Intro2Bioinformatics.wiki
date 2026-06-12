@@ -208,7 +208,8 @@ CombinePlots(plots = list(p1,p2,p3,p4,p5,p6))
 DimHeatmap(neuron, dims = c(1:3,48:50), cells = 500)
 
 # Plotting PCs in function of the std deviation
-ElbowPlot(neuron)
+# The default for the Elbow plot is to use the first 20 PCs, but here it might be relevant to see more PCs.
+ElbowPlot(neuron, ndims = 30)
 ```
 
 Looking at the ``ElbowPlot``, let's decide on how many PCs we will include to perform the clustering. Remember that using too many PCs, might find rare subtypes of cells but adds noise to the data; and using too few, we won't get enough information. This is a trial an error decision, so we never get it correct the first time! 
