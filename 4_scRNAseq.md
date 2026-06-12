@@ -208,7 +208,7 @@ CombinePlots(plots = list(p1,p2,p3,p4,p5,p6))
 DimHeatmap(neuron, dims = c(1:3,48:50), cells = 500)
 
 # Plotting PCs in function of the std deviation
-# The default for the Elbow plot is to use the first 20 PCs, but here it might be relevant to see more PCs.
+# The default for the Elbow plot is to use the first 20 PCs, but you might want to see more PCs.
 ElbowPlot(neuron, ndims = 30)
 ```
 
@@ -223,7 +223,7 @@ Once you have decided, use this value in the following code to perform the clust
 neuron <- FindNeighbors(neuron, dims = 1:PLATEAU)
 # str(neuron)
 
-# Then we find the clusters (you can change the resolution, where lower values will give you more clusters)
+# Then we find the clusters (you can change the resolution, where higher values will give you more clusters)
 neuron <- FindClusters(neuron, resolution = 0.2)
 #str(neuron)
 
