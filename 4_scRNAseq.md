@@ -260,7 +260,7 @@ table(neuron.markers$cluster)
 
 >Q7. Which is the cluster with the least amount of marker genes?
 
-Let's select the first 5 markers for each cluster and visualize them. Replace ``REDUCTION`` with ``pca``, ``tsne`` or ``umap``, depending on which visualization you want to display:
+Let's select the first 5 markers for each cluster and visualize them. Replace ``REDUCTION`` with ``"pca"``, ``"tsne"`` or ``"umap"``, depending on which visualization you want to display:
 
 ```r
 # Identifying markers
@@ -278,9 +278,21 @@ DotPlot(neuron, features = top5$gene[seq(1,60,by=5)])
 FeaturePlot(neuron, features = top5$gene[seq(1,60,by=5)], reduction = REDUCTION)
 ```
 
->Q8. Do the selected markers differentiate between the clusters?
+>Q8. Which clusters have more or less cells?
+
+Hint: you can get the number of cells in each cluster with: 
+
+```
+table(neuron@meta.data$seurat_clusters)
+```
+
+
+>Q9. Do the selected markers differentiate between the clusters?
 
 ### Well done! Now you have a general understanding on analyzing scRNseq data
+
+Helpful link: [Seurat - Guided Clustering Tutorial](https://satijalab.org/seurat/articles/pbmc3k_tutorial) (with another 10X Genomics dataset).
+
 ***
 
 ### [Previous: RNAseq](https://github.com/marceladavila/Intro2Bioinformatics/wiki/3_RNAseq)
