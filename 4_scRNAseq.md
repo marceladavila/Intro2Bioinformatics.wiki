@@ -166,7 +166,7 @@ neuron <- NormalizeData(neuron,
                         scale.factor = 10000)
 #str(neuron)
 
-# Identifying the most varialb genes
+# Identifying the most variable genes
 neuron <- FindVariableFeatures(neuron, 
                                selection.method = "vst", 
                                nfeatures = 2000)
@@ -177,7 +177,7 @@ top10 <- head(VariableFeatures(neuron), 10)
 top10
 ```
 
-Now let's visualize  all the genes, indicating which are the most variable ones and labeling the 10 genes that we selected:
+Now let's visualize  all the genes, indicating which are the most variable ones and labeling the ten genes that we selected:
 
 ```r
 variableGenes <- VariableFeaturePlot(neuron)
