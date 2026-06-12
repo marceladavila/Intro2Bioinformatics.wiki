@@ -21,7 +21,7 @@ The data was processed using [Cell Ranger](https://support.10xgenomics.com/singl
   * counted barcodes and UMIs
   * generated feature barcode matrices
   
-Download the [filtered_gene_bc_matrices.zip](https://drive.google.com/file/d/1x3dHC7f2w3SQ1dKRWkgBuw_OLdPX_mPc/view?usp=sharing) folder unzip it.
+Download the [filtered_gene_bc_matrices.zip](https://drive.google.com/file/d/1x3dHC7f2w3SQ1dKRWkgBuw_OLdPX_mPc/view?usp=sharing) folder and unzip it.
 
 > Note (optional, if you want to explore more later): you can find more information about the dataset and explore with the Loupe browser if you provide your contact information at [this page](https://www.10xgenomics.com/welcome?closeUrl=%2Fdatasets&lastTouchOfferName=9k%20Brain%20Cells%20from%20an%20E18%20Mouse&lastTouchOfferType=Dataset&product=atera&redirectUrl=%2Fdatasets%2F9-k-brain-cells-from-an-e-18-mouse-2-standard-1-3-0).
   
