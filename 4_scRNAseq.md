@@ -27,7 +27,7 @@ Download the [filtered_gene_bc_matrices.zip](https://drive.google.com/file/d/1x3
   
 ## Loading packages
 
-There are many software packages for analyzing single cell RNA data; [Monocle](http://cole-trapnell-lab.github.io/monocle-release/), [Scanpy](https://scanpy.readthedocs.io/en/stable/tutorials.html) and [Seurat](https://satijalab.org/seurat/) among others. For today's practical we will use Seurat, one of the most common tools. Seurat takes a count matrix as input and uses several statistical methods to perform clustering and
+There are many software packages for analyzing single cell RNA data; [Monocle](https://cole-trapnell-lab.github.io/monocle3/), [Scanpy](https://scanpy.readthedocs.io/en/stable/tutorials.html) and [Seurat](https://satijalab.org/seurat/) among others. For today's practical we will use Seurat, one of the most common tools. Seurat takes a count matrix as input and uses several statistical methods to perform clustering and
 differential expression on the data.
 
 Start ``R`` in your local computer.
