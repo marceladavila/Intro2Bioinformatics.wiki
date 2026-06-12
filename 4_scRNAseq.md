@@ -70,6 +70,7 @@ neuron <- CreateSeuratObject(counts = neuron.data,
                              min.cells = 3, 
                              min.features = 200)
 str(neuron)
+neuron
 ```
 
 >Q2. How many cells and genes do we have now? Were some of them removed?
