@@ -177,6 +177,8 @@ top10 <- head(VariableFeatures(neuron), 10)
 top10
 ```
 
+>Q6. Select one of these genes and investigate what it does and if it has any brain-related function. (You can use NCBI)
+
 Now let's visualize  all the genes, indicating which are the most variable ones and labeling the ten genes that we selected:
 
 ```r
@@ -239,7 +241,7 @@ tsne <- DimPlot(neuron, reduction = "tsne")
 CombinePlots(plots = list(pca,umap,tsne))
 ```
 
->Q6. What is your favorite visualization?
+>Q7. What is your favorite visualization?
 
 ## Differential expression
 
@@ -258,7 +260,7 @@ head(neuron.markers)
 table(neuron.markers$cluster)
 ```
 
->Q7. Which is the cluster with the least amount of marker genes?
+>Q8. Which is the cluster with the least amount of marker genes?
 
 Let's select the first 5 markers for each cluster and visualize them. Replace ``REDUCTION`` with ``"pca"``, ``"tsne"`` or ``"umap"``, depending on which visualization you want to display:
 
@@ -278,7 +280,7 @@ DotPlot(neuron, features = top5$gene[seq(1,60,by=5)])
 FeaturePlot(neuron, features = top5$gene[seq(1,60,by=5)], reduction = REDUCTION)
 ```
 
->Q8. Which clusters have more or less cells?
+>Q9. Which clusters have more or less cells?
 
 Hint: you can get the number of cells in each cluster with: 
 
@@ -287,7 +289,7 @@ table(neuron@meta.data$seurat_clusters)
 ```
 
 
->Q9. Do the selected markers differentiate between the clusters?
+>Q10. Do the selected markers differentiate between the clusters?
 
 ### Well done! Now you have a general understanding on analyzing scRNseq data
 
